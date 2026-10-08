@@ -1,0 +1,95 @@
+# Build status
+
+Tick a step (`[x]`) when `npm test` passes and the manual check (if any) looks right.
+Start a step with `node scripts/start-step.mjs <number>`.
+
+## Phase 0: Setup
+- [ ] 01 Package and test runner
+- [ ] 02 Local dev server
+- [ ] 03 HTML page and first drawing
+- [ ] 04 Netlify config and first deploy (HUMAN deploy)
+
+## Phase 1: Engine core
+- [ ] 05 Constants
+- [ ] 06 Math helpers
+- [ ] 07 Fixed-timestep game loop
+- [ ] 08 Keyboard input
+- [ ] 09 Fake canvas and clearScreen
+- [ ] 10 Camera
+
+## Phase 2: Levels
+- [ ] 11 Parse a level
+- [ ] 12 Tile queries
+- [ ] 13 Draw the level
+- [ ] 14 Test level on screen
+
+## Phase 3: Player
+- [ ] 15 Create the player
+- [ ] 16 Run left and right
+- [ ] 17 Gravity
+- [ ] 18 Wall collision (moveX)
+- [ ] 19 Floor and ceiling collision (moveY)
+- [ ] 20 Basic jump
+- [ ] 21 updatePlayer
+- [ ] 22 Variable jump height
+- [ ] 23 Coyote time and jump buffer
+- [ ] 24 Player state
+- [ ] 25 One-way platforms
+- [ ] 26 Climbing ropes
+- [ ] 27 Draw the player, make it playable
+
+## Phase 4: Attacks
+- [ ] 28 Sword swing
+- [ ] 29 Throwing apples
+- [ ] 30 Projectile flight
+
+## Phase 5: World and enemies
+- [ ] 31 The world object
+- [ ] 32 Draw the world
+- [ ] 33 Guard patrol
+- [ ] 34 Guards spawn and chase
+- [ ] 35 Hitting enemies
+- [ ] 36 The player gets hurt
+- [ ] 37 Hot coals
+- [ ] 38 Pot thrower
+
+## Phase 6: Pickups, lives, HUD
+- [ ] 39 Pickups and checkpoints
+- [ ] 40 Death, lives, respawn
+- [ ] 41 HUD
+
+## Phase 7: Boss
+- [ ] 42 Boss state machine
+- [ ] 43 Beating the boss wins
+- [ ] 44 Arena lock and boss bar
+
+## Phase 8: Game flow
+- [ ] 45 High score storage
+- [ ] 46 Scenes
+- [ ] 47 Screens and final main.js
+
+## Phase 9: The real level
+- [ ] 48 Level validator
+- [ ] 49 Joining level sections
+- [ ] 50 Section 1: Street
+- [ ] 51 Section 2: Market
+- [ ] 52 Section 3: Rooftops
+- [ ] 53 Section 4: Boss arena
+- [ ] 54 Assemble level 1
+
+## Phase 10: Art
+- [ ] 55 Animation math
+- [ ] 56 Image loader
+- [ ] 57 Sprite drawing with fallback
+- [ ] 58 Add free art (HUMAN downloads art)
+- [ ] 59 Tileset and parallax
+
+## Phase 11: Sound
+- [ ] 60 Sound effect synth
+- [ ] 61 Game events trigger sounds
+
+## Phase 12: Polish and ship
+- [ ] 62 Scale canvas to window
+- [ ] 63 Auto-pause on blur
+- [ ] 64 Touch controls (optional)
+- [ ] 65 Ship it
