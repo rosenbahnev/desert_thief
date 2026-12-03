@@ -1,4 +1,6 @@
-import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES } from './constants.js';
+import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION } from './constants.js';
+import { approach } from './math.js';
+import { isHeld } from './input.js';
 
 export function createPlayer(x, y) {
   return {
@@ -7,4 +9,14 @@ export function createPlayer(x, y) {
     coyote: 0, jumpBuffer: 0, climbing: false, attackTimer: 0, attackId: 0,
     throwCooldown: 0, invuln: 0, alive: true,
   };
+}
+
+export function updateHorizontal(p, input, dt) {
+  const dir = (isHeld(input, 'right') ? 1 : 0) - (isHeld(input, 'left') ? 1 : 0);
+  if (dir !== 0) {
+    p.vx = approach(p.vx, dir * RUN_MAX, RUN_ACCEL * dt);
+    p.facing = dir;
+  } else {
+    p.vx = approach(p.vx, 0, FRICTION * dt);
+  }
 }
