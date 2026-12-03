@@ -1,6 +1,6 @@
-import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION } from './constants.js';
+import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED } from './constants.js';
 import { approach } from './math.js';
-import { isHeld } from './input.js';
+import { isHeld, wasPressed } from './input.js';
 
 export function createPlayer(x, y) {
   return {
@@ -18,5 +18,12 @@ export function updateHorizontal(p, input, dt) {
     p.facing = dir;
   } else {
     p.vx = approach(p.vx, 0, FRICTION * dt);
+  }
+}
+
+export function handleJump(p, input, dt) {
+  if (p.onGround && wasPressed(input, 'jump')) {
+    p.vy = -JUMP_SPEED;
+    p.onGround = false;
   }
 }
