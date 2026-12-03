@@ -1,4 +1,4 @@
-import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED } from './constants.js';
+import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED, JUMP_CUT } from './constants.js';
 import { approach } from './math.js';
 import { isHeld, wasPressed } from './input.js';
 import { applyGravity, moveX, moveY } from './physics.js';
@@ -26,6 +26,9 @@ export function handleJump(p, input, dt) {
   if (p.onGround && wasPressed(input, 'jump')) {
     p.vy = -JUMP_SPEED;
     p.onGround = false;
+  }
+  if (!isHeld(input, 'jump') && p.vy < -JUMP_CUT) {
+    p.vy = -JUMP_CUT;
   }
 }
 

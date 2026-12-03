@@ -31,7 +31,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 19 Floor and ceiling collision (moveY)
 - [x] 20 Basic jump
 - [x] 21 updatePlayer
-- [ ] 22 Variable jump height
+- [x] 22 Variable jump height
 - [ ] 23 Coyote time and jump buffer
 - [ ] 24 Player state
 - [ ] 25 One-way platforms
