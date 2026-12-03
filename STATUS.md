@@ -10,7 +10,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 04 Netlify config and first deploy (HUMAN deploy)
 
 ## Phase 1: Engine core
-- [ ] 05 Constants
+- [x] 05 Constants
 - [ ] 06 Math helpers
 - [ ] 07 Fixed-timestep game loop
 - [ ] 08 Keyboard input
