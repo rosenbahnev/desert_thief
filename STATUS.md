@@ -15,7 +15,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 07 Fixed-timestep game loop
 - [x] 08 Keyboard input
 - [x] 09 Fake canvas and clearScreen
-- [ ] 10 Camera
+- [x] 10 Camera
 
 ## Phase 2: Levels
 - [ ] 11 Parse a level
