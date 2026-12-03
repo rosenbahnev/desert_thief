@@ -1,4 +1,4 @@
-import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED, JUMP_CUT } from './constants.js';
+import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED, JUMP_CUT, JUMP_BUFFER, COYOTE_TIME } from './constants.js';
 import { approach } from './math.js';
 import { isHeld, wasPressed } from './input.js';
 import { applyGravity, moveX, moveY } from './physics.js';
@@ -23,10 +23,19 @@ export function updateHorizontal(p, input, dt) {
 }
 
 export function handleJump(p, input, dt) {
-  if (p.onGround && wasPressed(input, 'jump')) {
+  if (wasPressed(input, 'jump')) p.jumpBuffer = JUMP_BUFFER;
+  else p.jumpBuffer -= dt;
+
+  if (p.onGround) p.coyote = COYOTE_TIME;
+  else p.coyote -= dt;
+
+  if (p.jumpBuffer > 0 && p.coyote > 0) {
     p.vy = -JUMP_SPEED;
     p.onGround = false;
+    p.jumpBuffer = 0;
+    p.coyote = 0;
   }
+
   if (!isHeld(input, 'jump') && p.vy < -JUMP_CUT) {
     p.vy = -JUMP_CUT;
   }
