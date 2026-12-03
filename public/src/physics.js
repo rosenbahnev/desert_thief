@@ -1,5 +1,23 @@
-import { GRAVITY, MAX_FALL } from './constants.js';
+import { TILE, GRAVITY, MAX_FALL } from './constants.js';
+import { isSolid } from './level.js';
 
 export function applyGravity(body, dt) {
   body.vy = Math.min(body.vy + GRAVITY * dt, MAX_FALL);
+}
+
+export function moveX(b, level, dt) {
+  b.x += b.vx * dt;
+  const top = Math.floor(b.y / TILE);
+  const bottom = Math.floor((b.y + b.h - 0.01) / TILE);
+  if (b.vx > 0) {
+    const tx = Math.floor((b.x + b.w - 0.01) / TILE);
+    for (let ty = top; ty <= bottom; ty++) {
+      if (isSolid(level, tx, ty)) { b.x = tx * TILE - b.w; b.vx = 0; return; }
+    }
+  } else if (b.vx < 0) {
+    const tx = Math.floor(b.x / TILE);
+    for (let ty = top; ty <= bottom; ty++) {
+      if (isSolid(level, tx, ty)) { b.x = (tx + 1) * TILE; b.vx = 0; return; }
+    }
+  }
 }
