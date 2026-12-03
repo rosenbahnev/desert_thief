@@ -36,7 +36,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 24 Player state
 - [x] 25 One-way platforms
 - [x] 26 Climbing ropes
-- [ ] 27 Draw the player, make it playable
+- [x] 27 Draw the player, make it playable
 
 ## Phase 4: Attacks
 - [ ] 28 Sword swing

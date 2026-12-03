@@ -21,3 +21,12 @@ export function drawLevel(ctx, level, cam) {
     }
   }
 }
+
+export function drawPlayer(ctx, p, cam) {
+  const x = Math.round(p.x - cam.x);
+  const y = Math.round(p.y - cam.y);
+  ctx.fillStyle = '#4fc3f7';
+  ctx.fillRect(x, y, p.w, p.h);
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(p.facing > 0 ? x + p.w - 7 : x + 3, y + 8, 4, 4); // eye shows facing
+}
