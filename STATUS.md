@@ -44,7 +44,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 30 Projectile flight
 
 ## Phase 5: World and enemies
-- [ ] 31 The world object
+- [x] 31 The world object
 - [ ] 32 Draw the world
 - [ ] 33 Guard patrol
 - [ ] 34 Guards spawn and chase
