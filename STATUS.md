@@ -18,7 +18,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 10 Camera
 
 ## Phase 2: Levels
-- [ ] 11 Parse a level
+- [x] 11 Parse a level
 - [ ] 12 Tile queries
 - [ ] 13 Draw the level
 - [ ] 14 Test level on screen
