@@ -1,6 +1,7 @@
 import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED } from './constants.js';
 import { approach } from './math.js';
 import { isHeld, wasPressed } from './input.js';
+import { applyGravity, moveX, moveY } from './physics.js';
 
 export function createPlayer(x, y) {
   return {
@@ -26,4 +27,12 @@ export function handleJump(p, input, dt) {
     p.vy = -JUMP_SPEED;
     p.onGround = false;
   }
+}
+
+export function updatePlayer(p, input, level, dt) {
+  updateHorizontal(p, input, dt);
+  handleJump(p, input, dt);
+  applyGravity(p, dt);
+  moveX(p, level, dt);
+  moveY(p, level, dt);
 }
