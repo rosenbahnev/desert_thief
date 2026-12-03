@@ -40,7 +40,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 
 ## Phase 4: Attacks
 - [x] 28 Sword swing
-- [ ] 29 Throwing apples
+- [x] 29 Throwing apples
 - [ ] 30 Projectile flight
 
 ## Phase 5: World and enemies

@@ -63,6 +63,7 @@ export function updateClimb(p, input, level, dt) {
 }
 
 export function updatePlayer(p, input, level, dt) {
+  if (p.throwCooldown > 0) p.throwCooldown -= dt;
   updateClimb(p, input, level, dt);
   if (!p.climbing) {
     updateHorizontal(p, input, dt);
