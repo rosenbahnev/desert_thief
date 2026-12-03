@@ -1,5 +1,5 @@
 import { TILE, GRAVITY, MAX_FALL } from './constants.js';
-import { isSolid } from './level.js';
+import { isSolid, isOneWay } from './level.js';
 
 export function applyGravity(body, dt) {
   body.vy = Math.min(body.vy + GRAVITY * dt, MAX_FALL);
@@ -23,6 +23,7 @@ export function moveX(b, level, dt) {
 }
 
 export function moveY(b, level, dt) {
+  const prevBottom = b.y + b.h;
   b.y += b.vy * dt;
   b.onGround = false;
   const left = Math.floor(b.x / TILE);
@@ -30,7 +31,9 @@ export function moveY(b, level, dt) {
   if (b.vy > 0) {
     const ty = Math.floor((b.y + b.h) / TILE);
     for (let tx = left; tx <= right; tx++) {
-      if (isSolid(level, tx, ty)) { b.y = ty * TILE - b.h; b.vy = 0; b.onGround = true; return; }
+      if (isSolid(level, tx, ty) || (isOneWay(level, tx, ty) && prevBottom <= ty * TILE)) {
+        b.y = ty * TILE - b.h; b.vy = 0; b.onGround = true; return;
+      }
     }
   } else if (b.vy < 0) {
     const ty = Math.floor(b.y / TILE);
