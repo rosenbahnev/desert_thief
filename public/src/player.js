@@ -3,6 +3,7 @@ import { approach } from './math.js';
 import { isHeld, wasPressed } from './input.js';
 import { applyGravity, moveX, moveY } from './physics.js';
 import { isRope } from './level.js';
+import { updateAttack } from './combat.js';
 
 export function createPlayer(x, y) {
   return {
@@ -70,6 +71,7 @@ export function updatePlayer(p, input, level, dt) {
   }
   moveX(p, level, dt);
   moveY(p, level, dt);
+  updateAttack(p, input, dt);
   updatePlayerState(p);
 }
 

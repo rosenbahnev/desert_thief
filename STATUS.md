@@ -39,7 +39,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 27 Draw the player, make it playable
 
 ## Phase 4: Attacks
-- [ ] 28 Sword swing
+- [x] 28 Sword swing
 - [ ] 29 Throwing apples
 - [ ] 30 Projectile flight
 
