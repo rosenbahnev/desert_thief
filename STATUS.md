@@ -4,7 +4,7 @@ Tick a step (`[x]`) when `npm test` passes and the manual check (if any) looks r
 Start a step with `node scripts/start-step.mjs <number>`.
 
 ## Phase 0: Setup
-- [ ] 01 Package and test runner
+- [x] 01 Package and test runner
 - [ ] 02 Local dev server
 - [ ] 03 HTML page and first drawing
 - [ ] 04 Netlify config and first deploy (HUMAN deploy)
