@@ -47,4 +47,13 @@ export function updatePlayer(p, input, level, dt) {
   applyGravity(p, dt);
   moveX(p, level, dt);
   moveY(p, level, dt);
+  updatePlayerState(p);
+}
+
+export function updatePlayerState(p) {
+  if (p.climbing) p.state = 'climb';
+  else if (p.attackTimer > 0) p.state = 'attack';
+  else if (!p.onGround) p.state = p.vy < 0 ? 'jump' : 'fall';
+  else if (Math.abs(p.vx) > 10) p.state = 'run';
+  else p.state = 'idle';
 }

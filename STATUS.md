@@ -33,7 +33,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 21 updatePlayer
 - [x] 22 Variable jump height
 - [x] 23 Coyote time and jump buffer
-- [ ] 24 Player state
+- [x] 24 Player state
 - [ ] 25 One-way platforms
 - [ ] 26 Climbing ropes
 - [ ] 27 Draw the player, make it playable
