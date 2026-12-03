@@ -13,7 +13,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 05 Constants
 - [x] 06 Math helpers
 - [x] 07 Fixed-timestep game loop
-- [ ] 08 Keyboard input
+- [x] 08 Keyboard input
 - [ ] 09 Fake canvas and clearScreen
 - [ ] 10 Camera
 
