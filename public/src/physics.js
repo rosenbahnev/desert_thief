@@ -21,3 +21,21 @@ export function moveX(b, level, dt) {
     }
   }
 }
+
+export function moveY(b, level, dt) {
+  b.y += b.vy * dt;
+  b.onGround = false;
+  const left = Math.floor(b.x / TILE);
+  const right = Math.floor((b.x + b.w - 0.01) / TILE);
+  if (b.vy > 0) {
+    const ty = Math.floor((b.y + b.h) / TILE);
+    for (let tx = left; tx <= right; tx++) {
+      if (isSolid(level, tx, ty)) { b.y = ty * TILE - b.h; b.vy = 0; b.onGround = true; return; }
+    }
+  } else if (b.vy < 0) {
+    const ty = Math.floor(b.y / TILE);
+    for (let tx = left; tx <= right; tx++) {
+      if (isSolid(level, tx, ty)) { b.y = (ty + 1) * TILE; b.vy = 0; return; }
+    }
+  }
+}

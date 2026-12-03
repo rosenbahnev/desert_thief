@@ -28,7 +28,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 16 Run left and right
 - [x] 17 Gravity
 - [x] 18 Wall collision (moveX)
-- [ ] 19 Floor and ceiling collision (moveY)
+- [x] 19 Floor and ceiling collision (moveY)
 - [ ] 20 Basic jump
 - [ ] 21 updatePlayer
 - [ ] 22 Variable jump height
