@@ -6,7 +6,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 ## Phase 0: Setup
 - [x] 01 Package and test runner
 - [x] 02 Local dev server
-- [ ] 03 HTML page and first drawing
+- [x] 03 HTML page and first drawing
 - [ ] 04 Netlify config and first deploy (HUMAN deploy)
 
 ## Phase 1: Engine core
