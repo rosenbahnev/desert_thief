@@ -21,7 +21,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 11 Parse a level
 - [x] 12 Tile queries
 - [x] 13 Draw the level
-- [ ] 14 Test level on screen
+- [x] 14 Test level on screen
 
 ## Phase 3: Player
 - [ ] 15 Create the player
