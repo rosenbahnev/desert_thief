@@ -35,7 +35,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 23 Coyote time and jump buffer
 - [x] 24 Player state
 - [x] 25 One-way platforms
-- [ ] 26 Climbing ropes
+- [x] 26 Climbing ropes
 - [ ] 27 Draw the player, make it playable
 
 ## Phase 4: Attacks

@@ -1,7 +1,8 @@
-import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED, JUMP_CUT, JUMP_BUFFER, COYOTE_TIME } from './constants.js';
+import { PLAYER_W, PLAYER_H, MAX_HEALTH, START_APPLES, RUN_MAX, RUN_ACCEL, FRICTION, JUMP_SPEED, JUMP_CUT, JUMP_BUFFER, COYOTE_TIME, TILE, CLIMB_SPEED } from './constants.js';
 import { approach } from './math.js';
 import { isHeld, wasPressed } from './input.js';
 import { applyGravity, moveX, moveY } from './physics.js';
+import { isRope } from './level.js';
 
 export function createPlayer(x, y) {
   return {
@@ -41,10 +42,32 @@ export function handleJump(p, input, dt) {
   }
 }
 
+export function updateClimb(p, input, level, dt) {
+  const cx = Math.floor((p.x + p.w / 2) / TILE);
+  const cy = Math.floor((p.y + p.h / 2) / TILE);
+  const onRope = isRope(level, cx, cy);
+  if (!p.climbing) {
+    if (onRope && isHeld(input, 'up') && p.vy >= 0) p.climbing = true;
+    else return;
+  }
+  if (!onRope) { p.climbing = false; return; }
+  if (wasPressed(input, 'jump')) {
+    p.climbing = false;
+    p.vy = -JUMP_SPEED * 0.8;
+    return;
+  }
+  p.x = cx * TILE + TILE / 2 - p.w / 2;
+  p.vx = 0;
+  p.vy = ((isHeld(input, 'down') ? 1 : 0) - (isHeld(input, 'up') ? 1 : 0)) * CLIMB_SPEED;
+}
+
 export function updatePlayer(p, input, level, dt) {
-  updateHorizontal(p, input, dt);
-  handleJump(p, input, dt);
-  applyGravity(p, dt);
+  updateClimb(p, input, level, dt);
+  if (!p.climbing) {
+    updateHorizontal(p, input, dt);
+    handleJump(p, input, dt);
+    applyGravity(p, dt);
+  }
   moveX(p, level, dt);
   moveY(p, level, dt);
   updatePlayerState(p);
