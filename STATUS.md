@@ -24,7 +24,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 14 Test level on screen
 
 ## Phase 3: Player
-- [ ] 15 Create the player
+- [x] 15 Create the player
 - [ ] 16 Run left and right
 - [ ] 17 Gravity
 - [ ] 18 Wall collision (moveX)
