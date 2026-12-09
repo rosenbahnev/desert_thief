@@ -69,7 +69,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 47 Screens and final main.js
 
 ## Phase 9: The real level
-- [ ] 48 Level validator
+- [x] 48 Level validator
 - [ ] 49 Joining level sections
 - [ ] 50 Section 1: Street
 - [ ] 51 Section 2: Market
