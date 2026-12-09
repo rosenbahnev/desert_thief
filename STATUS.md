@@ -65,7 +65,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 
 ## Phase 8: Game flow
 - [x] 45 High score storage
-- [ ] 46 Scenes
+- [x] 46 Scenes
 - [ ] 47 Screens and final main.js
 
 ## Phase 9: The real level
