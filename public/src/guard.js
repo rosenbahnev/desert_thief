@@ -1,4 +1,4 @@
-import { TILE, GUARD_SPEED, GUARD_HEALTH, KILL_POINTS } from './constants.js';
+import { TILE, GUARD_SPEED, GUARD_CHASE_SPEED, GUARD_SIGHT, GUARD_HEALTH, KILL_POINTS } from './constants.js';
 import { isSolid, isOneWay } from './level.js';
 import { applyGravity, moveX, moveY } from './physics.js';
 
@@ -19,10 +19,16 @@ export function hasFloorAhead(g, level) {
 
 export function updateGuard(g, world, dt) {
   const level = world.level;
-  g.vx = g.facing * GUARD_SPEED;
+  const p = world.player;
+  const dx = (p.x + p.w / 2) - (g.x + g.w / 2);
+  const dy = Math.abs((p.y + p.h) - (g.y + g.h));
+  g.chasing = Math.abs(dx) < GUARD_SIGHT && dy < 64;
+  if (g.chasing) g.facing = dx >= 0 ? 1 : -1;
+  g.state = g.chasing ? 'chase' : 'walk';
+  const speed = g.chasing ? GUARD_CHASE_SPEED : GUARD_SPEED;
+  g.vx = (g.chasing && !hasFloorAhead(g, level)) ? 0 : g.facing * speed;
   applyGravity(g, dt);
   moveX(g, level, dt);
   moveY(g, level, dt);
-  // moveX sets vx to 0 when the guard walks into a wall
-  if (g.onGround && (g.vx === 0 || !hasFloorAhead(g, level))) g.facing = -g.facing;
+  if (!g.chasing && g.onGround && (g.vx === 0 || !hasFloorAhead(g, level))) g.facing = -g.facing;
 }

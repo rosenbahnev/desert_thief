@@ -4,6 +4,9 @@ import { createPlayer, updatePlayer } from './player.js';
 import { throwApple, updateProjectile } from './projectiles.js';
 import { createCamera, updateCamera } from './camera.js';
 import { wasPressed } from './input.js';
+import { createGuard, updateGuard } from './guard.js';
+
+const ENEMY_UPDATERS = { guard: updateGuard };
 
 // Position of an object of size w*h standing on the bottom of tile (tx, ty), centered.
 export function spawnPos(tx, ty, w, h) {
@@ -13,6 +16,11 @@ export function spawnPos(tx, ty, w, h) {
 export function spawnEntity(world, spawn) {
   switch (spawn.type) {
     // (step 34, 38, 39, 42) cases for enemies and pickups are added here
+    case 'guard': {
+      const pos = spawnPos(spawn.tx, spawn.ty, 24, 40);
+      world.enemies.push(createGuard(pos.x, pos.y));
+      break;
+    }
     default:
       break;
   }
@@ -43,6 +51,7 @@ export function updateWorld(world, input, dt) {
   if (wasPressed(input, 'throw')) throwApple(p, world.projectiles);
   // (step 37) hot coals
   // (step 34) update enemies
+  for (const e of world.enemies) ENEMY_UPDATERS[e.type](e, world, dt);
   for (const pr of world.projectiles) updateProjectile(pr, level, dt);
   // (step 35) resolveCombat
   // (step 39) collectPickups
