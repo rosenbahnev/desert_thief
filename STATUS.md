@@ -73,7 +73,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 49 Joining level sections
 - [x] 50 Section 1: Street
 - [x] 51 Section 2: Market
-- [ ] 52 Section 3: Rooftops
+- [x] 52 Section 3: Rooftops
 - [ ] 53 Section 4: Boss arena
 - [ ] 54 Assemble level 1
 
