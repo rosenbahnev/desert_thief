@@ -54,7 +54,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 38 Pot thrower
 
 ## Phase 6: Pickups, lives, HUD
-- [ ] 39 Pickups and checkpoints
+- [x] 39 Pickups and checkpoints
 - [ ] 40 Death, lives, respawn
 - [ ] 41 HUD
 

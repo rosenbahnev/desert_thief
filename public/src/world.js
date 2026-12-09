@@ -6,6 +6,7 @@ import { createCamera, updateCamera } from './camera.js';
 import { wasPressed } from './input.js';
 import { createGuard, updateGuard } from './guard.js';
 import { createThrower, updateThrower } from './thrower.js';
+import { createPickup, collectPickups } from './pickups.js';
 import { resolveCombat, damagePlayer } from './combat.js';
 
 const ENEMY_UPDATERS = { guard: updateGuard, thrower: updateThrower };
@@ -26,6 +27,14 @@ export function spawnEntity(world, spawn) {
     case 'thrower': {
       const pos = spawnPos(spawn.tx, spawn.ty, 24, 32);
       world.enemies.push(createThrower(pos.x, pos.y));
+      break;
+    }
+    case 'apple':
+    case 'gem':
+    case 'heart':
+    case 'checkpoint': {
+      const pos = spawnPos(spawn.tx, spawn.ty, 16, spawn.type === 'checkpoint' ? 32 : 16);
+      world.pickups.push(createPickup(spawn.type, pos.x, pos.y));
       break;
     }
     default:
@@ -65,8 +74,10 @@ export function updateWorld(world, input, dt) {
   // (step 35) resolveCombat
   resolveCombat(world);
   // (step 39) collectPickups
+  collectPickups(world);
   world.projectiles = world.projectiles.filter((e) => e.alive);
   world.enemies = world.enemies.filter((e) => e.alive);
+  world.pickups = world.pickups.filter((e) => e.alive);
   // (step 40) checkDeath
   updateCamera(world.camera, p, level.width * TILE, level.height * TILE, world.arenaLeft ?? 0);
   world.time += dt;
