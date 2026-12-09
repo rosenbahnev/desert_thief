@@ -5,6 +5,7 @@ import { checkSection, count, maxPitWidth } from './helpers/levelcheck.js';
 import { SECTION1 } from '../public/src/levels/section1.js';
 import { SECTION2 } from '../public/src/levels/section2.js';
 import { SECTION3 } from '../public/src/levels/section3.js';
+import { SECTION4 } from '../public/src/levels/section4.js';
 
 test('section 1: street', () => {
   checkSection(assert, SECTION1, 40);
@@ -39,4 +40,13 @@ test('section 3: rooftops', () => {
   assert.ok(count(SECTION3, 'a') >= 3);
   assert.equal(count(SECTION3, 'C'), 1);
   assert.ok(SECTION3[11].indexOf('C') >= 40, 'checkpoint near the right end');
+});
+
+test('section 4: boss arena', () => {
+  checkSection(assert, SECTION4, 30);
+  assert.equal(count(SECTION4, 'P'), 0);
+  assert.equal(count(SECTION4, 'B'), 1);
+  assert.equal(count(SECTION4, 'h'), 1);
+  assert.equal(maxPitWidth(SECTION4), 0);
+  assert.ok(SECTION4.every(r => r.endsWith('#')), 'right wall');
 });

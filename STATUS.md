@@ -74,7 +74,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 50 Section 1: Street
 - [x] 51 Section 2: Market
 - [x] 52 Section 3: Rooftops
-- [ ] 53 Section 4: Boss arena
+- [x] 53 Section 4: Boss arena
 - [ ] 54 Assemble level 1
 
 ## Phase 10: Art
