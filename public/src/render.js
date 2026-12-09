@@ -46,7 +46,10 @@ export function drawWorld(ctx, world) {
   clearScreen(ctx);
   drawLevel(ctx, world.level, cam);
   for (const pk of world.pickups) drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
-  for (const e of world.enemies) drawRect(ctx, e, cam, ENEMY_COLORS[e.type] || '#ffffff');
+  for (const e of world.enemies) {
+    const color = e.type === 'boss' && !e.invulnerable ? '#ffeb3b' : ENEMY_COLORS[e.type] || '#ffffff';
+    drawRect(ctx, e, cam, color);
+  }
   for (const pr of world.projectiles) drawRect(ctx, pr, cam, '#ffffff');
   drawPlayer(ctx, world.player, cam);
   drawHud(ctx, world);

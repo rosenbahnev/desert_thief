@@ -7,9 +7,10 @@ import { wasPressed } from './input.js';
 import { createGuard, updateGuard } from './guard.js';
 import { createThrower, updateThrower } from './thrower.js';
 import { createPickup, collectPickups } from './pickups.js';
+import { createBoss, updateBoss } from './boss.js';
 import { resolveCombat, damagePlayer } from './combat.js';
 
-const ENEMY_UPDATERS = { guard: updateGuard, thrower: updateThrower };
+const ENEMY_UPDATERS = { guard: updateGuard, thrower: updateThrower, boss: updateBoss };
 
 // Position of an object of size w*h standing on the bottom of tile (tx, ty), centered.
 export function spawnPos(tx, ty, w, h) {
@@ -35,6 +36,11 @@ export function spawnEntity(world, spawn) {
     case 'checkpoint': {
       const pos = spawnPos(spawn.tx, spawn.ty, 16, spawn.type === 'checkpoint' ? 32 : 16);
       world.pickups.push(createPickup(spawn.type, pos.x, pos.y));
+      break;
+    }
+    case 'boss': {
+      const pos = spawnPos(spawn.tx, spawn.ty, 48, 64);
+      world.enemies.push(createBoss(pos.x, pos.y));
       break;
     }
     default:

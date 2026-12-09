@@ -59,7 +59,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 41 HUD
 
 ## Phase 7: Boss
-- [ ] 42 Boss state machine
+- [x] 42 Boss state machine
 - [ ] 43 Beating the boss wins
 - [ ] 44 Arena lock and boss bar
 
