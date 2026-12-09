@@ -1,4 +1,4 @@
-import { ATTACK_TIME, SWORD_W, SWORD_H } from './constants.js';
+import { ATTACK_TIME, SWORD_W, SWORD_H, INVULN_TIME, KNOCKBACK_X, KNOCKBACK_Y } from './constants.js';
 import { wasPressed } from './input.js';
 import { aabbOverlap } from './math.js';
 
@@ -56,4 +56,25 @@ export function resolveCombat(world) {
     }
   }
   // (step 36) enemies hurt the player
+  for (const e of world.enemies) {
+    if (e.alive && aabbOverlap(e, p)) damagePlayer(p, 1, e.x + e.w / 2);
+  }
+  for (const pr of world.projectiles) {
+    if (pr.alive && pr.owner === 'enemy' && aabbOverlap(pr, p)) {
+      pr.alive = false;
+      damagePlayer(p, 1, pr.x + pr.w / 2);
+    }
+  }
+}
+
+// fromX = x position the damage came from. Returns true if damage was applied.
+export function damagePlayer(p, amount, fromX) {
+  if (p.invuln > 0) return false;
+  p.health -= amount;
+  p.invuln = INVULN_TIME;
+  p.vx = (p.x + p.w / 2 < fromX ? -1 : 1) * KNOCKBACK_X;
+  p.vy = -KNOCKBACK_Y;
+  p.onGround = false;
+  p.climbing = false;
+  return true;
 }

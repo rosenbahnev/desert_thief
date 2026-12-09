@@ -23,6 +23,7 @@ export function drawLevel(ctx, level, cam) {
 }
 
 export function drawPlayer(ctx, p, cam) {
+  if (p.invuln > 0 && Math.floor(p.invuln * 10) % 2 === 1) return; // flashing
   const x = Math.round(p.x - cam.x);
   const y = Math.round(p.y - cam.y);
   ctx.fillStyle = '#4fc3f7';
