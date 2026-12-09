@@ -60,6 +60,11 @@ export function updateClimb(p, input, level, dt) {
   p.x = cx * TILE + TILE / 2 - p.w / 2;
   p.vx = 0;
   p.vy = ((isHeld(input, 'down') ? 1 : 0) - (isHeld(input, 'up') ? 1 : 0)) * CLIMB_SPEED;
+  // Top of the rope: stop there instead of climbing off it (which made the player bob up and down).
+  if (p.vy < 0 && !isRope(level, cx, Math.floor((p.y + p.h / 2 + p.vy * dt) / TILE))) {
+    p.y = cy * TILE - p.h / 2;
+    p.vy = 0;
+  }
 }
 
 export function updatePlayer(p, input, level, dt) {
