@@ -30,6 +30,7 @@ function hitEnemy(world, e) {
   const killed = damageEnemy(e, 1);
   if (killed) world.score += e.points;
   // (step 43) boss win, (step 61) events
+  if (killed && e.type === 'boss') world.won = true;
   return killed;
 }
 

@@ -60,7 +60,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 
 ## Phase 7: Boss
 - [x] 42 Boss state machine
-- [ ] 43 Beating the boss wins
+- [x] 43 Beating the boss wins
 - [ ] 44 Arena lock and boss bar
 
 ## Phase 8: Game flow
