@@ -56,7 +56,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 ## Phase 6: Pickups, lives, HUD
 - [x] 39 Pickups and checkpoints
 - [x] 40 Death, lives, respawn
-- [ ] 41 HUD
+- [x] 41 HUD
 
 ## Phase 7: Boss
 - [ ] 42 Boss state machine

@@ -1,4 +1,5 @@
 import { TILE, VIEW_W, VIEW_H } from './constants.js';
+import { drawHud } from './hud.js';
 
 export const TILE_COLORS = { '#': '#8b5a2b', '=': '#d9a441', 'R': '#c2b280', '^': '#ff4500' };
 
@@ -48,4 +49,5 @@ export function drawWorld(ctx, world) {
   for (const e of world.enemies) drawRect(ctx, e, cam, ENEMY_COLORS[e.type] || '#ffffff');
   for (const pr of world.projectiles) drawRect(ctx, pr, cam, '#ffffff');
   drawPlayer(ctx, world.player, cam);
+  drawHud(ctx, world);
 }
