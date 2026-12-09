@@ -51,7 +51,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 35 Hitting enemies
 - [x] 36 The player gets hurt
 - [x] 37 Hot coals
-- [ ] 38 Pot thrower
+- [x] 38 Pot thrower
 
 ## Phase 6: Pickups, lives, HUD
 - [ ] 39 Pickups and checkpoints

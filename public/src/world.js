@@ -5,9 +5,10 @@ import { throwApple, updateProjectile } from './projectiles.js';
 import { createCamera, updateCamera } from './camera.js';
 import { wasPressed } from './input.js';
 import { createGuard, updateGuard } from './guard.js';
+import { createThrower, updateThrower } from './thrower.js';
 import { resolveCombat, damagePlayer } from './combat.js';
 
-const ENEMY_UPDATERS = { guard: updateGuard };
+const ENEMY_UPDATERS = { guard: updateGuard, thrower: updateThrower };
 
 // Position of an object of size w*h standing on the bottom of tile (tx, ty), centered.
 export function spawnPos(tx, ty, w, h) {
@@ -20,6 +21,11 @@ export function spawnEntity(world, spawn) {
     case 'guard': {
       const pos = spawnPos(spawn.tx, spawn.ty, 24, 40);
       world.enemies.push(createGuard(pos.x, pos.y));
+      break;
+    }
+    case 'thrower': {
+      const pos = spawnPos(spawn.tx, spawn.ty, 24, 32);
+      world.enemies.push(createThrower(pos.x, pos.y));
       break;
     }
     default:
