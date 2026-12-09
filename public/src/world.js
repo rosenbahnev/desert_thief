@@ -1,4 +1,4 @@
-import { TILE, PLAYER_W, PLAYER_H, START_LIVES, MAX_HEALTH, RESPAWN_INVULN } from './constants.js';
+import { TILE, PLAYER_W, PLAYER_H, START_LIVES, MAX_HEALTH, RESPAWN_INVULN, BOSS_HEALTH } from './constants.js';
 import { parseLevel, overlapsTile } from './level.js';
 import { createPlayer, updatePlayer } from './player.js';
 import { throwApple, updateProjectile } from './projectiles.js';
@@ -70,6 +70,10 @@ export function updateWorld(world, input, dt) {
   const p = world.player;
   updatePlayer(p, input, level, dt);
   // (step 44) arena lock
+  if (world.arenaLeft !== null && p.x < world.arenaLeft) {
+    p.x = world.arenaLeft;
+    p.vx = 0;
+  }
   if (wasPressed(input, 'throw')) throwApple(p, world.projectiles);
   // (step 37) hot coals
   const coal = overlapsTile(level, p, '^');
@@ -101,6 +105,16 @@ export function respawnPlayer(world) {
   p.climbing = false;
   // apples are kept
   // (step 44) reset the boss fight
+  if (world.arenaLeft !== null && world.checkpoint.x < world.arenaLeft) {
+    world.arenaLeft = null;
+    world.bossAwake = false;
+    const boss = world.enemies.find((e) => e.type === 'boss');
+    if (boss) {
+      boss.state = 'sleep';
+      boss.health = BOSS_HEALTH;
+      boss.invulnerable = true;
+    }
+  }
 }
 
 export function checkDeath(world) {

@@ -1,3 +1,5 @@
+import { BOSS_HEALTH } from './constants.js';
+
 export function drawHud(ctx, world) {
   const p = world.player;
   ctx.fillStyle = '#ff80ab';
@@ -10,4 +12,11 @@ export function drawHud(ctx, world) {
   ctx.fillText(`Score: ${world.score}`, 440, 22);
   ctx.fillText(`Lives: ${world.lives}`, 540, 42);
   // (step 44) boss health bar
+  const boss = world.enemies.find((e) => e.type === 'boss');
+  if (world.bossAwake && boss) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('VIZIER', 200, 345);
+    ctx.fillStyle = '#b71c1c';
+    ctx.fillRect(270, 334, (200 * boss.health) / BOSS_HEALTH, 10);
+  }
 }

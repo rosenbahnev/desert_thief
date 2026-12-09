@@ -1,6 +1,6 @@
 import {
   BOSS_HEALTH, BOSS_POINTS, BOSS_WAKE_RANGE, BOSS_IDLE_TIME, BOSS_SHOTS,
-  BOSS_SHOT_INTERVAL, BOSS_VULNERABLE_TIME, FIREBALL_SPEED,
+  BOSS_SHOT_INTERVAL, BOSS_VULNERABLE_TIME, FIREBALL_SPEED, ARENA_OFFSET,
 } from './constants.js';
 import { createProjectile } from './projectiles.js';
 
@@ -22,6 +22,7 @@ export function updateBoss(b, world, dt) {
         b.timer = BOSS_IDLE_TIME;
         world.bossAwake = true;
         // (step 44) arena lock, (step 61) 'boss' event
+        world.arenaLeft = b.x - ARENA_OFFSET;
       }
       break;
     case 'idle':
