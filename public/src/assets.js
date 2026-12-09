@@ -1,0 +1,14 @@
+// name -> path relative to public/. Filled in step 58.
+export const ASSET_MANIFEST = {};
+
+// Resolves to { name: image } with null for images that failed to load. Never rejects.
+// ImageCtor is window.Image in the browser (tests pass a fake).
+export function loadImages(manifest, ImageCtor) {
+  const jobs = Object.entries(manifest).map(([name, src]) => new Promise((resolve) => {
+    const img = new ImageCtor();
+    img.onload = () => resolve([name, img]);
+    img.onerror = () => resolve([name, null]);
+    img.src = src;
+  }));
+  return Promise.all(jobs).then((pairs) => Object.fromEntries(pairs));
+}
