@@ -63,3 +63,10 @@ export function overlapsTile(level, rect, ch) {
   }
   return null;
 }
+
+// joinSections(['ab','cd'], ['ef','gh']) returns ['abef','cdgh']
+export function joinSections(...sections) {
+  const height = sections[0].length;
+  if (sections.some((s) => s.length !== height)) throw new Error('sections must have the same height');
+  return sections[0].map((_, i) => sections.map((s) => s[i]).join(''));
+}
