@@ -51,3 +51,15 @@ export function isHazard(level, tx, ty) {
 export function worldToTile(px) {
   return Math.floor(px / TILE);
 }
+
+// Returns the first tile {tx, ty} covered by rect whose character is ch, or null.
+export function overlapsTile(level, rect, ch) {
+  const tx0 = Math.floor(rect.x / TILE), tx1 = Math.floor((rect.x + rect.w - 0.01) / TILE);
+  const ty0 = Math.floor(rect.y / TILE), ty1 = Math.floor((rect.y + rect.h - 0.01) / TILE);
+  for (let ty = ty0; ty <= ty1; ty++) {
+    for (let tx = tx0; tx <= tx1; tx++) {
+      if (getTile(level, tx, ty) === ch) return { tx, ty };
+    }
+  }
+  return null;
+}

@@ -1,11 +1,11 @@
 import { TILE, PLAYER_W, PLAYER_H, START_LIVES } from './constants.js';
-import { parseLevel } from './level.js';
+import { parseLevel, overlapsTile } from './level.js';
 import { createPlayer, updatePlayer } from './player.js';
 import { throwApple, updateProjectile } from './projectiles.js';
 import { createCamera, updateCamera } from './camera.js';
 import { wasPressed } from './input.js';
 import { createGuard, updateGuard } from './guard.js';
-import { resolveCombat } from './combat.js';
+import { resolveCombat, damagePlayer } from './combat.js';
 
 const ENEMY_UPDATERS = { guard: updateGuard };
 
@@ -51,6 +51,8 @@ export function updateWorld(world, input, dt) {
   // (step 44) arena lock
   if (wasPressed(input, 'throw')) throwApple(p, world.projectiles);
   // (step 37) hot coals
+  const coal = overlapsTile(level, p, '^');
+  if (coal) damagePlayer(p, 1, coal.tx * TILE + TILE / 2);
   // (step 34) update enemies
   for (const e of world.enemies) ENEMY_UPDATERS[e.type](e, world, dt);
   for (const pr of world.projectiles) updateProjectile(pr, level, dt);
