@@ -5,6 +5,7 @@ import { throwApple, updateProjectile } from './projectiles.js';
 import { createCamera, updateCamera } from './camera.js';
 import { wasPressed } from './input.js';
 import { createGuard, updateGuard } from './guard.js';
+import { resolveCombat } from './combat.js';
 
 const ENEMY_UPDATERS = { guard: updateGuard };
 
@@ -54,6 +55,7 @@ export function updateWorld(world, input, dt) {
   for (const e of world.enemies) ENEMY_UPDATERS[e.type](e, world, dt);
   for (const pr of world.projectiles) updateProjectile(pr, level, dt);
   // (step 35) resolveCombat
+  resolveCombat(world);
   // (step 39) collectPickups
   world.projectiles = world.projectiles.filter((e) => e.alive);
   world.enemies = world.enemies.filter((e) => e.alive);

@@ -1,5 +1,6 @@
 import { ATTACK_TIME, SWORD_W, SWORD_H } from './constants.js';
 import { wasPressed } from './input.js';
+import { aabbOverlap } from './math.js';
 
 export function updateAttack(p, input, dt) {
   if (p.attackTimer > 0) p.attackTimer -= dt;
@@ -12,4 +13,47 @@ export function updateAttack(p, input, dt) {
 export function getSwordHitbox(p) {
   if (p.attackTimer <= 0) return null;
   return { x: p.facing > 0 ? p.x + p.w : p.x - SWORD_W, y: p.y + 10, w: SWORD_W, h: SWORD_H };
+}
+
+// Returns true if this hit killed the enemy.
+export function damageEnemy(e, amount) {
+  if (!e.alive || e.invulnerable) return false;
+  e.health -= amount;
+  if (e.health <= 0) {
+    e.alive = false;
+    return true;
+  }
+  return false;
+}
+
+function hitEnemy(world, e) {
+  const killed = damageEnemy(e, 1);
+  if (killed) world.score += e.points;
+  // (step 43) boss win, (step 61) events
+  return killed;
+}
+
+export function resolveCombat(world) {
+  const p = world.player;
+  // Sword: each swing (attackId) can hit each enemy only once.
+  const sword = getSwordHitbox(p);
+  for (const e of world.enemies) {
+    if (!e.alive) continue;
+    if (sword && aabbOverlap(sword, e) && e.lastHitAttackId !== p.attackId) {
+      e.lastHitAttackId = p.attackId;
+      hitEnemy(world, e);
+    }
+  }
+  // Player apples
+  for (const pr of world.projectiles) {
+    if (!pr.alive || pr.owner !== 'player') continue;
+    for (const e of world.enemies) {
+      if (e.alive && aabbOverlap(pr, e)) {
+        pr.alive = false;
+        hitEnemy(world, e);
+        break;
+      }
+    }
+  }
+  // (step 36) enemies hurt the player
 }

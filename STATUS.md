@@ -48,7 +48,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 32 Draw the world
 - [x] 33 Guard patrol
 - [x] 34 Guards spawn and chase
-- [ ] 35 Hitting enemies
+- [x] 35 Hitting enemies
 - [ ] 36 The player gets hurt
 - [ ] 37 Hot coals
 - [ ] 38 Pot thrower
