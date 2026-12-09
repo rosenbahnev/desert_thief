@@ -1,4 +1,4 @@
-import { TILE, PLAYER_W, PLAYER_H, START_LIVES } from './constants.js';
+import { TILE, PLAYER_W, PLAYER_H, START_LIVES, MAX_HEALTH, RESPAWN_INVULN } from './constants.js';
 import { parseLevel, overlapsTile } from './level.js';
 import { createPlayer, updatePlayer } from './player.js';
 import { throwApple, updateProjectile } from './projectiles.js';
@@ -79,6 +79,30 @@ export function updateWorld(world, input, dt) {
   world.enemies = world.enemies.filter((e) => e.alive);
   world.pickups = world.pickups.filter((e) => e.alive);
   // (step 40) checkDeath
+  checkDeath(world);
   updateCamera(world.camera, p, level.width * TILE, level.height * TILE, world.arenaLeft ?? 0);
   world.time += dt;
+}
+
+export function respawnPlayer(world) {
+  const p = world.player;
+  p.x = world.checkpoint.x;
+  p.y = world.checkpoint.y;
+  p.vx = 0;
+  p.vy = 0;
+  p.health = MAX_HEALTH;
+  p.invuln = RESPAWN_INVULN;
+  p.climbing = false;
+  // apples are kept
+  // (step 44) reset the boss fight
+}
+
+export function checkDeath(world) {
+  if (world.gameOver) return;
+  const p = world.player;
+  if (p.health <= 0 || p.y > world.level.height * TILE + 64) {
+    world.lives -= 1;
+    if (world.lives <= 0) world.gameOver = true;
+    else respawnPlayer(world);
+  }
 }
