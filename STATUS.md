@@ -64,7 +64,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 44 Arena lock and boss bar
 
 ## Phase 8: Game flow
-- [ ] 45 High score storage
+- [x] 45 High score storage
 - [ ] 46 Scenes
 - [ ] 47 Screens and final main.js
 
