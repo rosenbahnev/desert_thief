@@ -78,7 +78,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 54 Assemble level 1
 
 ## Phase 10: Art
-- [ ] 55 Animation math
+- [x] 55 Animation math
 - [ ] 56 Image loader
 - [ ] 57 Sprite drawing with fallback
 - [ ] 58 Add free art (HUMAN downloads art)
