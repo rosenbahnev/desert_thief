@@ -30,3 +30,21 @@ export function drawPlayer(ctx, p, cam) {
   ctx.fillStyle = '#000000';
   ctx.fillRect(p.facing > 0 ? x + p.w - 7 : x + 3, y + 8, 4, 4); // eye shows facing
 }
+
+export const PICKUP_COLORS = { apple: '#e53935', gem: '#00e5ff', heart: '#ff80ab', checkpoint: '#ffd700' };
+export const ENEMY_COLORS = { guard: '#c62828', thrower: '#8e24aa', boss: '#311b92' };
+
+export function drawRect(ctx, e, cam, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(e.x - cam.x), Math.round(e.y - cam.y), e.w, e.h);
+}
+
+export function drawWorld(ctx, world) {
+  const cam = world.camera;
+  clearScreen(ctx);
+  drawLevel(ctx, world.level, cam);
+  for (const pk of world.pickups) drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
+  for (const e of world.enemies) drawRect(ctx, e, cam, ENEMY_COLORS[e.type] || '#ffffff');
+  for (const pr of world.projectiles) drawRect(ctx, pr, cam, '#ffffff');
+  drawPlayer(ctx, world.player, cam);
+}
