@@ -11,10 +11,10 @@ desert pack in `art-src/desert-pack/`.
   (https://grab3d.com), CC0 1.0. Side view, walk and run. AI-assisted (see the pack's LICENSE.txt).
 - `thrower.png`: **Orc Steppe Rider** from "Character Sprites, 8 Directions" by Grab3D
   (https://grab3d.com), CC0 1.0. Side view, idle and walk. AI-assisted (see the pack's LICENSE.txt).
-- `boss.png`: **Boss: Demon Slime** (free version, `demon_slime_FREE_v1.0`), a free asset
-  downloaded from itch.io (https://itch.io). Idle, cleave and take-hit, mirrored to face right.
-  The pack came without a licence file and is not kept in git (put it in `art-src/boss-demon/`
-  to rebuild).
+- `boss.png`: **Boss: Demon Slime** by chierit (https://chierit.itch.io/boss-demon-slime),
+  CC BY 4.0. Free version (`demon_slime_FREE_v1.0`): idle, cleave and take-hit, scaled down,
+  mirrored to face right and given an outline and glow. The original pack is not kept in git
+  (put it in `art-src/boss-demon/` to rebuild).
 - `tiles.png`: ground and awning tiles from **2D Platformer Desert Pack** by Tio Aimar
   (ricardojlsimoes.wixsite.com/home, via opengameart.org), CC0 1.0. Cut from the pack's
   preview sheet and scaled to 32x32. The rope and hot-coals tiles are drawn placeholders made
@@ -27,6 +27,7 @@ desert pack in `art-src/desert-pack/`.
 - player, guard and thrower art: CC0 1.0 Universal (public domain),
   https://creativecommons.org/publicdomain/zero/1.0/
 - desert tiles: CC0 1.0 Universal (public domain).
-- boss art: free asset from itch.io, under the terms on its itch.io page.
+- boss art: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/ - credit: "Boss: Demon Slime" by chierit.
 - background: AI-generated (Leonardo), shared freely; no licence attached.
 - Game code: written for this project.

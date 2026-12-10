@@ -18,7 +18,8 @@ OUT = ROOT / 'public' / 'assets'
 NINJA = ART / 'cyberpunk-ninja'
 GOBLIN = ART / 'character-goblin' / 'sheets'
 ORC = ART / 'character-orc' / 'sheets'
-# Not in git (its licence does not allow redistributing the pack): put the downloaded pack here.
+# Not in git (only the built boss.png is): put the downloaded pack here.
+# Boss: Demon Slime by chierit, CC BY 4.0, https://chierit.itch.io/boss-demon-slime
 DEMON = ART / 'boss-demon' / 'spritesheets' / 'demon_slime_FREE_v1.0_288x160_spritesheet.png'
 
 
