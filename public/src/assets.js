@@ -1,5 +1,7 @@
-// name -> path relative to public/. Filled in step 58.
-export const ASSET_MANIFEST = {};
+// name -> path relative to public/.
+export const ASSET_MANIFEST = {
+  player: 'assets/player.png',
+};
 
 // Resolves to { name: image } with null for images that failed to load. Never rejects.
 // ImageCtor is window.Image in the browser (tests pass a fake).

@@ -81,7 +81,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 55 Animation math
 - [x] 56 Image loader
 - [x] 57 Sprite drawing with fallback
-- [ ] 58 Add free art (HUMAN downloads art)
+- [ ] 58 Add free art (HUMAN downloads art) - player done (Cyberpunk Ninja); enemies, tiles, bg still to do
 - [ ] 59 Tileset and parallax
 
 ## Phase 11: Sound

@@ -3,15 +3,16 @@ import { getFrameIndex, frameRect } from './animation.js';
 // fw/fh = frame size, columns = frames per row in the sheet,
 // ox/oy = where the frame's top-left is drawn relative to the entity's top-left.
 export const SPRITES = {
+  // Cyberpunk Ninja (built by scripts/build-player-sprite.py). The feet are 49 px down each 56 px frame.
   player: {
-    image: 'player', fw: 48, fh: 48, columns: 8, ox: -14, oy: -8,
+    image: 'player', fw: 56, fh: 56, columns: 8, ox: -18, oy: -9,
     anims: {
-      idle: { start: 0, frames: 4, fps: 6 },
-      run: { start: 8, frames: 6, fps: 12 },
-      jump: { start: 16, frames: 1, fps: 1 },
-      fall: { start: 17, frames: 1, fps: 1 },
-      attack: { start: 24, frames: 4, fps: 14 },
-      climb: { start: 32, frames: 4, fps: 8 },
+      idle: { start: 0, frames: 12, fps: 9 },
+      run: { start: 16, frames: 8, fps: 12 },
+      jump: { start: 24, frames: 1, fps: 1 },
+      fall: { start: 25, frames: 1, fps: 1 },
+      attack: { start: 26, frames: 4, fps: 14 },
+      climb: { start: 25, frames: 1, fps: 1 }, // the pack has no climb animation
     },
   },
   guard: {
