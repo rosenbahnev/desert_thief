@@ -1,6 +1,7 @@
 import { TILE, VIEW_W, VIEW_H } from './constants.js';
 import { drawHud } from './hud.js';
 import { drawEntity } from './sprites.js';
+import { frameRect } from './animation.js';
 
 export const TILE_COLORS = { '#': '#8b5a2b', '=': '#d9a441', 'R': '#c2b280', '^': '#ff4500' };
 
@@ -9,7 +10,25 @@ export function clearScreen(ctx) {
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
 }
 
-export function drawLevel(ctx, level, cam) {
+// Frames in tiles.png (4 per row), built by scripts/build-tiles.py.
+export const TILE_INDEX = { '#': 0, '=': 1, 'R': 2, '^': 3 };
+export const TILE_VARIANT = { groundFill: 4, awningLeft: 5, awningRight: 6 };
+
+// Picks the frame for a tile from its neighbours: ground below ground has no sand top, and
+// an awning row gets rounded ends.
+export function tileFrame(level, tx, ty, ch) {
+  const at = (x, y) => (level.tiles[y] && level.tiles[y][x]) || '.';
+  if (ch === '#' && at(tx, ty - 1) === '#') return TILE_VARIANT.groundFill;
+  if (ch === '=') {
+    const left = at(tx - 1, ty) === '=';
+    const right = at(tx + 1, ty) === '=';
+    if (!left && right) return TILE_VARIANT.awningLeft;
+    if (left && !right) return TILE_VARIANT.awningRight;
+  }
+  return TILE_INDEX[ch];
+}
+
+export function drawLevel(ctx, level, cam, tileset = null) {
   const tx0 = Math.max(0, Math.floor(cam.x / TILE));
   const tx1 = Math.min(level.width - 1, Math.floor((cam.x + VIEW_W - 1) / TILE));
   const ty0 = Math.max(0, Math.floor(cam.y / TILE));
@@ -18,8 +37,37 @@ export function drawLevel(ctx, level, cam) {
     for (let tx = tx0; tx <= tx1; tx++) {
       const ch = level.tiles[ty][tx];
       if (ch === '.') continue;
-      ctx.fillStyle = TILE_COLORS[ch] || '#ffffff';
-      ctx.fillRect(tx * TILE - cam.x, ty * TILE - cam.y, TILE, TILE);
+      const px = tx * TILE - cam.x;
+      const py = ty * TILE - cam.y;
+      if (tileset && TILE_INDEX[ch] !== undefined) {
+        const { sx, sy } = frameRect(tileFrame(level, tx, ty, ch), TILE, TILE, 4);
+        ctx.drawImage(tileset, sx, sy, TILE, TILE, px, py, TILE, TILE);
+      } else {
+        ctx.fillStyle = TILE_COLORS[ch] || '#ffffff';
+        ctx.fillRect(px, py, TILE, TILE);
+      }
+    }
+  }
+}
+
+export function parallaxX(camX, factor, width) {
+  return -((camX * factor) % width);
+}
+
+// The background is scaled to the view height (keeping its shape) and repeated sideways;
+// every other copy is mirrored so the copies join without a seam.
+export function drawParallax(ctx, img, cam, factor) {
+  if (!img) return;
+  const w = img.width && img.height ? Math.round(img.width * VIEW_H / img.height) : VIEW_W;
+  let copy = Math.floor((cam.x * factor) / w);
+  for (let x = parallaxX(cam.x, factor, w); x < VIEW_W; x += w, copy++) {
+    if (copy % 2 === 1) {
+      ctx.save();
+      ctx.scale(-1, 1);
+      ctx.drawImage(img, -x - w, 0, w, VIEW_H);
+      ctx.restore();
+    } else {
+      ctx.drawImage(img, x, 0, w, VIEW_H);
     }
   }
 }
@@ -49,7 +97,8 @@ export function drawRect(ctx, e, cam, color) {
 export function drawWorld(ctx, world, assets = {}) {
   const cam = world.camera;
   clearScreen(ctx);
-  drawLevel(ctx, world.level, cam);
+  drawParallax(ctx, assets.bg, cam, 0.3);
+  drawLevel(ctx, world.level, cam, assets.tiles || null);
   for (const pk of world.pickups) drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
   for (const e of world.enemies) drawEntity(ctx, assets, e, cam, world.time);
   for (const pr of world.projectiles) drawRect(ctx, pr, cam, '#ffffff');

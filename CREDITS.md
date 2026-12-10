@@ -1,7 +1,8 @@
 # Credits
 
 The original packs go in `art-src/`; `scripts/build-sprites.py` cuts, resizes and combines
-them into the sheets in `public/assets/`.
+them into the sheets in `public/assets/`. `scripts/build-tiles.py` builds `tiles.png` from the
+desert pack in `art-src/desert-pack/`.
 
 ## Art
 - `player.png`: **Cyberpunk Ninja** by SpriteCanvas (spritecanvas.com), CC0 1.0.
@@ -10,9 +11,14 @@ them into the sheets in `public/assets/`.
   (https://grab3d.com), CC0 1.0. Side view, walk and run. AI-assisted (see the pack's LICENSE.txt).
 - `thrower.png`: **Orc Steppe Rider** from "Character Sprites, 8 Directions" by Grab3D
   (https://grab3d.com), CC0 1.0. Side view, idle and walk. AI-assisted (see the pack's LICENSE.txt).
-- `boss.png`: **Boss: Demon Slime** (free version, `demon_slime_FREE_v1.0`). Idle, cleave and
-  take-hit, mirrored to face right. The pack came without a licence file and is not kept in git
-  (put it in `art-src/boss-demon/` to rebuild); its author and terms still need to be filled in here.
+- `boss.png`: **Boss: Demon Slime** (free version, `demon_slime_FREE_v1.0`), a free asset
+  downloaded from itch.io (https://itch.io). Idle, cleave and take-hit, mirrored to face right.
+  The pack came without a licence file and is not kept in git (put it in `art-src/boss-demon/`
+  to rebuild).
+- `tiles.png`: ground and awning tiles from **2D Platformer Desert Pack** by Tio Aimar
+  (ricardojlsimoes.wixsite.com/home, via opengameart.org), CC0 1.0. Cut from the pack's
+  preview sheet and scaled to 32x32. The rope and hot-coals tiles are drawn placeholders made
+  for this project, to be replaced with real art.
 
 - `bg.png` (desert background): AI-generated with Leonardo (leonardo.ai) and freely shared
   online; original creator unknown.
@@ -20,6 +26,7 @@ them into the sheets in `public/assets/`.
 ## License
 - player, guard and thrower art: CC0 1.0 Universal (public domain),
   https://creativecommons.org/publicdomain/zero/1.0/
-- boss art: the pack's own terms (see above).
+- desert tiles: CC0 1.0 Universal (public domain).
+- boss art: free asset from itch.io, under the terms on its itch.io page.
 - background: AI-generated (Leonardo), shared freely; no licence attached.
 - Game code: written for this project.

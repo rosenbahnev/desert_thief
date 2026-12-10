@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, frames, near } from './helpers/util.js';
 import { createFakeCtx } from './helpers/fakeCtx.js';
-import { clearScreen, drawPlayer, drawWorld } from '../public/src/render.js';
+import { clearScreen, drawPlayer, drawWorld, drawLevel, parallaxX } from '../public/src/render.js';
+import { parseLevel } from '../public/src/level.js';
 import { createWorld } from '../public/src/world.js';
 import { createProjectile } from '../public/src/projectiles.js';
 
@@ -25,4 +26,17 @@ test('drawWorld draws without errors', () => {
   const ctx = createFakeCtx();
   drawWorld(ctx, w);
   assert.ok(ctx.calls.some(c => c.name === 'fillRect' && c.args[2] === 8 && c.args[3] === 8));
+});
+
+test('parallax', () => {
+  assert.equal(parallaxX(100, 0.5, 640), -50);
+  assert.equal(parallaxX(1500, 0.5, 640), -110);
+});
+
+test('drawLevel uses the tileset when given', () => {
+  const lvl = parseLevel(['.'.repeat(100), '.'.repeat(100), '#'.repeat(100)]);
+  const ctx = createFakeCtx();
+  drawLevel(ctx, lvl, { x: 0, y: 0 }, {});
+  assert.equal(ctx.calls.filter(c => c.name === 'drawImage').length, 20);
+  assert.equal(ctx.calls.filter(c => c.name === 'fillRect').length, 0);
 });

@@ -81,8 +81,8 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 55 Animation math
 - [x] 56 Image loader
 - [x] 57 Sprite drawing with fallback
-- [x] 58 Add free art (HUMAN downloads art) - player, guard, thrower, boss done; tiles, bg still use the fallback
-- [ ] 59 Tileset and parallax
+- [x] 58 Add free art (HUMAN downloads art) - player, guard, thrower, boss done; tiles and bg added in step 59
+- [x] 59 Tileset and parallax (rope and hot coals are placeholders)
 
 ## Phase 11: Sound
 - [ ] 60 Sound effect synth
