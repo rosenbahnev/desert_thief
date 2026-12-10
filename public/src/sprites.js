@@ -27,10 +27,11 @@ export const SPRITES = {
     anims: { idle: { start: 0, frames: 1, fps: 1 }, throw: { start: 1, frames: 2, fps: 8 } },
   },
   boss: {
-    image: 'boss', fw: 64, fh: 80, columns: 4, ox: -8, oy: -16,
+    // Demon slime: a wide frame, because the cleave swings far in front of the demon.
+    image: 'boss', fw: 190, fh: 90, columns: 8, ox: -71, oy: -24,
     anims: {
-      sleep: { start: 0, frames: 1, fps: 1 }, idle: { start: 0, frames: 2, fps: 2 },
-      cast: { start: 4, frames: 4, fps: 10 }, vulnerable: { start: 8, frames: 2, fps: 4 },
+      sleep: { start: 0, frames: 1, fps: 1 }, idle: { start: 0, frames: 6, fps: 8 },
+      cast: { start: 8, frames: 15, fps: 16 }, vulnerable: { start: 24, frames: 5, fps: 8 },
     },
   },
 };

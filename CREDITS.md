@@ -1,7 +1,6 @@
 # Credits
 
-All art below is CC0 (public domain): no credit is required, it is given anyway.
-The original packs are in `art-src/`; `scripts/build-sprites.py` cuts, resizes and combines
+The original packs go in `art-src/`; `scripts/build-sprites.py` cuts, resizes and combines
 them into the sheets in `public/assets/`.
 
 ## Art
@@ -11,7 +10,12 @@ them into the sheets in `public/assets/`.
   (https://grab3d.com), CC0 1.0. Side view, walk and run. AI-assisted (see the pack's LICENSE.txt).
 - `thrower.png`: **Orc Steppe Rider** from "Character Sprites, 8 Directions" by Grab3D
   (https://grab3d.com), CC0 1.0. Side view, idle and walk. AI-assisted (see the pack's LICENSE.txt).
+- `boss.png`: **Boss: Demon Slime** (free version, `demon_slime_FREE_v1.0`). Idle, cleave and
+  take-hit, mirrored to face right. The pack came without a licence file and is not kept in git
+  (put it in `art-src/boss-demon/` to rebuild); its author and terms still need to be filled in here.
 
 ## License
-- All art: CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+- player, guard and thrower art: CC0 1.0 Universal (public domain),
+  https://creativecommons.org/publicdomain/zero/1.0/
+- boss art: the pack's own terms (see above).
 - Game code: written for this project.

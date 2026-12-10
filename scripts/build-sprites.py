@@ -18,16 +18,24 @@ OUT = ROOT / 'public' / 'assets'
 NINJA = ART / 'cyberpunk-ninja'
 GOBLIN = ART / 'character-goblin' / 'sheets'
 ORC = ART / 'character-orc' / 'sheets'
+# Not in git (its licence does not allow redistributing the pack): put the downloaded pack here.
+DEMON = ART / 'boss-demon' / 'spritesheets' / 'demon_slime_FREE_v1.0_288x160_spritesheet.png'
 
 
 def ninja(name, frame):
     # 256x256 cells, 8 per row, pivot (128, 224)
-    return NINJA / f'cyberpunk-ninja-{name}.png', (frame % 8) * 256, (frame // 8) * 256, 128, 224
+    return NINJA / f'cyberpunk-ninja-{name}.png', (frame % 8) * 256, (frame // 8) * 256, 128, 224, False
+
+
+def demon(row, frame):
+    # 288x160 cells, one animation per row, pivot (146, 159). The demon faces left, so its
+    # frames are mirrored (flip=True) to face right like the other sheets.
+    return DEMON, frame * 288, row * 160, 146, 159, True
 
 
 def side(folder, character, anim, frame):
     # Grab3D side-view sheets: 256x256 cells, row 0 faces right (E), pivot (128, 224)
-    return folder / f'{character}_side_{anim}.png', frame * 256, 0, 128, 224
+    return folder / f'{character}_side_{anim}.png', frame * 256, 0, 128, 224, False
 
 
 SHEETS = {
@@ -52,6 +60,14 @@ SHEETS = {
         frames=[(0, side(ORC, 'orc', 'idle', 0))]                            # 0 idle
         + [(1, side(ORC, 'orc', 'walk', 3)), (2, side(ORC, 'orc', 'walk', 9))],  # 1-2 throw
     ),
+    # Demon slime boss: 107 px tall in the source (with its flames), 80 px in the game, over a
+    # 48x64 hitbox. The frame is wide because the cleave swings far in front of the demon.
+    'boss.png': dict(
+        fw=190, fh=90, py=88, scale=0.75, columns=8,
+        frames=[(i, demon(0, i)) for i in range(6)]                  # 0-5 idle
+        + [(8 + i, demon(2, i)) for i in range(15)]                  # 8-22 cleave (cast)
+        + [(24 + i, demon(3, i)) for i in range(5)],                 # 24-28 take hit (vulnerable)
+    ),
 }
 
 OUTLINE = (20, 12, 8)  # near-black, slightly warm
@@ -72,14 +88,17 @@ for out_name, s in SHEETS.items():
     fw, fh, py, scale, cols = s['fw'], s['fh'], s['py'], s['scale'], s['columns']
     rows = max(i for i, _ in s['frames']) // cols + 1
     sheet = Image.new('RGBA', (fw * cols, fh * rows), (0, 0, 0, 0))
-    for index, (path, cx, cy, px, pyy) in s['frames']:
+    for index, (path, cx, cy, px, pyy, flip) in s['frames']:
         if path not in cache:
             cache[path] = Image.open(path).convert('RGBA')
         # source box that maps onto the output frame, with the pivot at (fw/2, py)
         x0 = cx + px - (fw / 2) / scale
         y0 = cy + pyy - py / scale
         box = (x0, y0, x0 + fw / scale, y0 + fh / scale)
-        frame = add_outline(cache[path].resize((fw, fh), Image.LANCZOS, box=box))
+        frame = cache[path].resize((fw, fh), Image.LANCZOS, box=box)
+        if flip:
+            frame = frame.transpose(Image.FLIP_LEFT_RIGHT)  # the pivot is centred, so it stays put
+        frame = add_outline(frame)
         sheet.paste(frame, ((index % cols) * fw, (index // cols) * fh))
     sheet.save(OUT / out_name, optimize=True)
     print(f'wrote public/assets/{out_name} ({sheet.width}x{sheet.height}, frames {fw}x{fh})')

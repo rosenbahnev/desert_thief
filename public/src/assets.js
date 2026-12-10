@@ -3,6 +3,7 @@ export const ASSET_MANIFEST = {
   player: 'assets/player.png',
   guard: 'assets/guard.png',
   thrower: 'assets/thrower.png',
+  boss: 'assets/boss.png',
 };
 
 // Resolves to { name: image } with null for images that failed to load. Never rejects.
