@@ -1,6 +1,8 @@
 // name -> path relative to public/.
 export const ASSET_MANIFEST = {
   player: 'assets/player.png',
+  guard: 'assets/guard.png',
+  thrower: 'assets/thrower.png',
 };
 
 // Resolves to { name: image } with null for images that failed to load. Never rejects.

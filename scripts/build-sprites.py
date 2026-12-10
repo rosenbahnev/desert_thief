@@ -1,0 +1,71 @@
+"""Build the game's sprite sheets in public/assets/ from the art packs in art-src/.
+
+Usage: python scripts/build-sprites.py   (needs Pillow)
+
+Each output sheet is a grid of small frames. A frame is cut from a source cell around the
+character's pivot (the point on the floor between the feet), scaled down, and placed so the
+pivot lands at (fw / 2, py) in the frame. The frame numbers must match SPRITES in
+public/src/sprites.js.
+"""
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+ART = ROOT / 'art-src'
+OUT = ROOT / 'public' / 'assets'
+
+NINJA = ART / 'cyberpunk-ninja'
+GOBLIN = ART / 'character-goblin' / 'sheets'
+ORC = ART / 'character-orc' / 'sheets'
+
+
+def ninja(name, frame):
+    # 256x256 cells, 8 per row, pivot (128, 224)
+    return NINJA / f'cyberpunk-ninja-{name}.png', (frame % 8) * 256, (frame // 8) * 256, 128, 224
+
+
+def side(folder, character, anim, frame):
+    # Grab3D side-view sheets: 256x256 cells, row 0 faces right (E), pivot (128, 224)
+    return folder / f'{character}_side_{anim}.png', frame * 256, 0, 128, 224
+
+
+SHEETS = {
+    # Cyberpunk Ninja: about 198 px tall in the source, 43 px in the game.
+    'player.png': dict(
+        fw=56, fh=56, py=49, scale=56 / 256, columns=8,
+        frames=[(i, ninja('idle', i)) for i in range(12)]          # 0-11 idle
+        + [(16 + i, ninja('run', i)) for i in range(8)]            # 16-23 run
+        + [(24, ninja('jump', 1)), (25, ninja('jump', 3))]         # 24 jump, 25 fall / climb
+        + [(26 + i, ninja('slash', 3 + i)) for i in range(4)],     # 26-29 attack (the strike)
+    ),
+    # Goblin: 73 px tall in the source, 40 px in the game (guard hitbox is 40 tall).
+    'guard.png': dict(
+        fw=36, fh=44, py=41, scale=0.55, columns=12,
+        frames=[(i, side(GOBLIN, 'goblin', 'walk', i)) for i in range(12)]   # 0-11 walk
+        + [(12 + i, side(GOBLIN, 'goblin', 'run', i)) for i in range(8)],    # 12-19 run (chase)
+    ),
+    # Orc: 128 px tall in the source, 46 px in the game. The pack has no throw animation,
+    # so the throw uses two arm-swing frames from the walk cycle.
+    'thrower.png': dict(
+        fw=40, fh=48, py=47, scale=0.36, columns=4,
+        frames=[(0, side(ORC, 'orc', 'idle', 0))]                            # 0 idle
+        + [(1, side(ORC, 'orc', 'walk', 3)), (2, side(ORC, 'orc', 'walk', 9))],  # 1-2 throw
+    ),
+}
+
+cache = {}
+for out_name, s in SHEETS.items():
+    fw, fh, py, scale, cols = s['fw'], s['fh'], s['py'], s['scale'], s['columns']
+    rows = max(i for i, _ in s['frames']) // cols + 1
+    sheet = Image.new('RGBA', (fw * cols, fh * rows), (0, 0, 0, 0))
+    for index, (path, cx, cy, px, pyy) in s['frames']:
+        if path not in cache:
+            cache[path] = Image.open(path).convert('RGBA')
+        # source box that maps onto the output frame, with the pivot at (fw/2, py)
+        x0 = cx + px - (fw / 2) / scale
+        y0 = cy + pyy - py / scale
+        box = (x0, y0, x0 + fw / scale, y0 + fh / scale)
+        frame = cache[path].resize((fw, fh), Image.LANCZOS, box=box)
+        sheet.paste(frame, ((index % cols) * fw, (index // cols) * fh))
+    sheet.save(OUT / out_name, optimize=True)
+    print(f'wrote public/assets/{out_name} ({sheet.width}x{sheet.height}, frames {fw}x{fh})')

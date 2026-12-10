@@ -1,3 +1,7 @@
 node_modules/
 .netlify/
 CURRENT-STEP.md
+# Art packs: only the files scripts/build-sprites.py reads are kept in git
+art-src/character-*/png/
+art-src/character-*/atlas/
+art-src/character-*/sheets/*_iso_*

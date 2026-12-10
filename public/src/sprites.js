@@ -3,7 +3,8 @@ import { getFrameIndex, frameRect } from './animation.js';
 // fw/fh = frame size, columns = frames per row in the sheet,
 // ox/oy = where the frame's top-left is drawn relative to the entity's top-left.
 export const SPRITES = {
-  // Cyberpunk Ninja (built by scripts/build-player-sprite.py). The feet are 49 px down each 56 px frame.
+  // Sheets are built by scripts/build-sprites.py. oy puts the feet (the pivot row of each frame) on the hitbox bottom.
+  // Cyberpunk Ninja: feet 49 px down each 56 px frame.
   player: {
     image: 'player', fw: 56, fh: 56, columns: 8, ox: -18, oy: -9,
     anims: {
@@ -15,13 +16,15 @@ export const SPRITES = {
       climb: { start: 25, frames: 1, fps: 1 }, // the pack has no climb animation
     },
   },
+  // Goblin: feet 41 px down each 36x44 frame (hitbox 24x40).
   guard: {
-    image: 'guard', fw: 48, fh: 48, columns: 8, ox: -12, oy: -8,
-    anims: { walk: { start: 0, frames: 4, fps: 6 }, chase: { start: 8, frames: 4, fps: 10 } },
+    image: 'guard', fw: 36, fh: 44, columns: 12, ox: -6, oy: -1,
+    anims: { walk: { start: 0, frames: 12, fps: 12 }, chase: { start: 12, frames: 8, fps: 12 } },
   },
+  // Orc: feet 47 px down each 40x48 frame (hitbox 24x32, so the orc stands taller than its hitbox).
   thrower: {
-    image: 'thrower', fw: 32, fh: 32, columns: 4, ox: -4, oy: 0,
-    anims: { idle: { start: 0, frames: 2, fps: 2 }, throw: { start: 2, frames: 2, fps: 8 } },
+    image: 'thrower', fw: 40, fh: 48, columns: 4, ox: -8, oy: -15,
+    anims: { idle: { start: 0, frames: 1, fps: 1 }, throw: { start: 1, frames: 2, fps: 8 } },
   },
   boss: {
     image: 'boss', fw: 64, fh: 80, columns: 4, ox: -8, oy: -16,
