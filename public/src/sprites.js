@@ -31,7 +31,7 @@ export const SPRITES = {
     image: 'boss', fw: 190, fh: 90, columns: 8, ox: -71, oy: -24,
     anims: {
       sleep: { start: 0, frames: 1, fps: 1 }, idle: { start: 0, frames: 6, fps: 8 },
-      cast: { start: 8, frames: 15, fps: 16 }, vulnerable: { start: 24, frames: 5, fps: 8 },
+      cast: { start: 8, frames: 15, fps: 16 }, vulnerable: { start: 24, frames: 10, fps: 10 }, // flashes with a glow
     },
   },
 };

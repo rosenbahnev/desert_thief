@@ -66,19 +66,32 @@ SHEETS = {
         fw=190, fh=90, py=88, scale=0.75, columns=8,
         frames=[(i, demon(0, i)) for i in range(6)]                  # 0-5 idle
         + [(8 + i, demon(2, i)) for i in range(15)]                  # 8-22 cleave (cast)
-        + [(24 + i, demon(3, i)) for i in range(5)],                 # 24-28 take hit (vulnerable)
+        # 24-33 vulnerable: the take-hit frames, each once with a bright glow and once without,
+        # so the demon flashes while the player can hurt it
+        + [(24 + 2 * i + k, demon(3, i), glow) for i in range(5) for k, glow in enumerate((True, False))],
     ),
 }
 
 OUTLINE = (20, 12, 8)  # near-black, slightly warm
+GLOW = (255, 236, 90)   # bright yellow: "hit me now"
 
 
-def add_outline(frame):
-    # Grow the solid part of the sprite by 1 px (including diagonals) and draw that ring behind it.
+def ring(frame, color, size):
+    # The solid part of the sprite grown by (size - 1) / 2 px, filled with one colour.
     solid = frame.getchannel('A').point(lambda a: 255 if a > 96 else 0)
-    ring = solid.filter(ImageFilter.MaxFilter(3))
-    out = Image.new('RGBA', frame.size, OUTLINE + (0,))
-    out.putalpha(ring)
+    out = Image.new('RGBA', frame.size, color + (0,))
+    out.putalpha(solid.filter(ImageFilter.MaxFilter(size)))
+    return out
+
+
+def add_outline(frame, glow=False):
+    # Dark 1 px outline behind the frame; with glow, a white-hot halo (white inside, yellow
+    # outside) around that.
+    out = Image.new('RGBA', frame.size, (0, 0, 0, 0))
+    if glow:
+        out.alpha_composite(ring(frame, GLOW, 9))
+        out.alpha_composite(ring(frame, (255, 255, 255), 5))
+    out.alpha_composite(ring(frame, OUTLINE, 3))
     out.alpha_composite(frame)
     return out
 
@@ -86,9 +99,9 @@ def add_outline(frame):
 cache = {}
 for out_name, s in SHEETS.items():
     fw, fh, py, scale, cols = s['fw'], s['fh'], s['py'], s['scale'], s['columns']
-    rows = max(i for i, _ in s['frames']) // cols + 1
+    rows = max(f[0] for f in s['frames']) // cols + 1
     sheet = Image.new('RGBA', (fw * cols, fh * rows), (0, 0, 0, 0))
-    for index, (path, cx, cy, px, pyy, flip) in s['frames']:
+    for index, (path, cx, cy, px, pyy, flip), *glow in s['frames']:
         if path not in cache:
             cache[path] = Image.open(path).convert('RGBA')
         # source box that maps onto the output frame, with the pivot at (fw/2, py)
@@ -98,7 +111,7 @@ for out_name, s in SHEETS.items():
         frame = cache[path].resize((fw, fh), Image.LANCZOS, box=box)
         if flip:
             frame = frame.transpose(Image.FLIP_LEFT_RIGHT)  # the pivot is centred, so it stays put
-        frame = add_outline(frame)
+        frame = add_outline(frame, glow=bool(glow and glow[0]))
         sheet.paste(frame, ((index % cols) * fw, (index // cols) * fh))
     sheet.save(OUT / out_name, optimize=True)
     print(f'wrote public/assets/{out_name} ({sheet.width}x{sheet.height}, frames {fw}x{fh})')

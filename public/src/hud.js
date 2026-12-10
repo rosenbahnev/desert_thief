@@ -16,7 +16,9 @@ export function drawHud(ctx, world) {
   if (world.bossAwake && boss) {
     ctx.fillStyle = '#ffffff';
     ctx.fillText('VIZIER', 200, 345);
-    ctx.fillStyle = '#b71c1c';
+    // the bar turns yellow while the boss can be hurt
+    ctx.fillStyle = boss.invulnerable ? '#b71c1c' : '#ffeb3b';
     ctx.fillRect(270, 334, (200 * boss.health) / BOSS_HEALTH, 10);
+    if (!boss.invulnerable) ctx.fillText('STRIKE!', 480, 345);
   }
 }
