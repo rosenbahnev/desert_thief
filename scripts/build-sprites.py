@@ -5,10 +5,11 @@ Usage: python scripts/build-sprites.py   (needs Pillow)
 Each output sheet is a grid of small frames. A frame is cut from a source cell around the
 character's pivot (the point on the floor between the feet), scaled down, and placed so the
 pivot lands at (fw / 2, py) in the frame. The frame numbers must match SPRITES in
-public/src/sprites.js.
+public/src/sprites.js. Every frame gets a dark 1 px outline so the characters stand out on any
+background.
 """
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / 'art-src'
@@ -53,6 +54,19 @@ SHEETS = {
     ),
 }
 
+OUTLINE = (20, 12, 8)  # near-black, slightly warm
+
+
+def add_outline(frame):
+    # Grow the solid part of the sprite by 1 px (including diagonals) and draw that ring behind it.
+    solid = frame.getchannel('A').point(lambda a: 255 if a > 96 else 0)
+    ring = solid.filter(ImageFilter.MaxFilter(3))
+    out = Image.new('RGBA', frame.size, OUTLINE + (0,))
+    out.putalpha(ring)
+    out.alpha_composite(frame)
+    return out
+
+
 cache = {}
 for out_name, s in SHEETS.items():
     fw, fh, py, scale, cols = s['fw'], s['fh'], s['py'], s['scale'], s['columns']
@@ -65,7 +79,7 @@ for out_name, s in SHEETS.items():
         x0 = cx + px - (fw / 2) / scale
         y0 = cy + pyy - py / scale
         box = (x0, y0, x0 + fw / scale, y0 + fh / scale)
-        frame = cache[path].resize((fw, fh), Image.LANCZOS, box=box)
+        frame = add_outline(cache[path].resize((fw, fh), Image.LANCZOS, box=box))
         sheet.paste(frame, ((index % cols) * fw, (index // cols) * fh))
     sheet.save(OUT / out_name, optimize=True)
     print(f'wrote public/assets/{out_name} ({sheet.width}x{sheet.height}, frames {fw}x{fh})')
