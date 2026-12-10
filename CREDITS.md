@@ -14,8 +14,12 @@ them into the sheets in `public/assets/`.
   take-hit, mirrored to face right. The pack came without a licence file and is not kept in git
   (put it in `art-src/boss-demon/` to rebuild); its author and terms still need to be filled in here.
 
+- `bg.png` (desert background): AI-generated with Leonardo (leonardo.ai) and freely shared
+  online; original creator unknown.
+
 ## License
 - player, guard and thrower art: CC0 1.0 Universal (public domain),
   https://creativecommons.org/publicdomain/zero/1.0/
 - boss art: the pack's own terms (see above).
+- background: AI-generated (Leonardo), shared freely; no licence attached.
 - Game code: written for this project.
