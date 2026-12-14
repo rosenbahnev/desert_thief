@@ -22,6 +22,8 @@ desert pack in `art-src/desert-pack/`.
 
 - `bg.png` (desert background): AI-generated with Leonardo (leonardo.ai) and freely shared
   online; original creator unknown.
+- `apple_regular_60x60px.png` (apple pickup and thrown apple): added by the project owner;
+  source and licence to be filled in.
 
 ## License
 - player, guard and thrower art: CC0 1.0 Universal (public domain),

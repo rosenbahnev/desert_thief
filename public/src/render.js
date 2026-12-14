@@ -94,14 +94,44 @@ export function drawRect(ctx, e, cam, color) {
   ctx.fillRect(Math.round(e.x - cam.x), Math.round(e.y - cam.y), e.w, e.h);
 }
 
+// Draws an image of the given size centred on an entity's hitbox; spin turns it (radians).
+export function drawCentered(ctx, img, e, cam, size, spin = 0) {
+  const cx = Math.round(e.x + e.w / 2 - cam.x);
+  const cy = Math.round(e.y + e.h / 2 - cam.y);
+  if (!spin) {
+    ctx.drawImage(img, cx - size / 2, cy - size / 2, size, size);
+    return;
+  }
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(spin);
+  ctx.drawImage(img, -size / 2, -size / 2, size, size);
+  ctx.restore();
+}
+
+export const APPLE_PICKUP_SIZE = 22, APPLE_THROWN_SIZE = 14, APPLE_SPIN = 12;
+
+export function drawPickup(ctx, pk, cam, assets = {}) {
+  if (pk.type === 'apple' && assets.apple) drawCentered(ctx, assets.apple, pk, cam, APPLE_PICKUP_SIZE);
+  else drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
+}
+
+export function drawProjectile(ctx, pr, cam, assets = {}) {
+  if (pr.kind === 'apple' && assets.apple) {
+    drawCentered(ctx, assets.apple, pr, cam, APPLE_THROWN_SIZE, Math.sign(pr.vx || 1) * pr.age * APPLE_SPIN);
+  } else {
+    drawRect(ctx, pr, cam, '#ffffff');
+  }
+}
+
 export function drawWorld(ctx, world, assets = {}) {
   const cam = world.camera;
   clearScreen(ctx);
   drawParallax(ctx, assets.bg, cam, 0.3);
   drawLevel(ctx, world.level, cam, assets.tiles || null);
-  for (const pk of world.pickups) drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
+  for (const pk of world.pickups) drawPickup(ctx, pk, cam, assets);
   for (const e of world.enemies) drawEntity(ctx, assets, e, cam, world.time);
-  for (const pr of world.projectiles) drawRect(ctx, pr, cam, '#ffffff');
+  for (const pr of world.projectiles) drawProjectile(ctx, pr, cam, assets);
   drawPlayer(ctx, world.player, cam, assets, world.time);
   drawHud(ctx, world);
 }

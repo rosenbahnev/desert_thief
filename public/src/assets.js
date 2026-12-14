@@ -6,6 +6,7 @@ export const ASSET_MANIFEST = {
   boss: 'assets/boss.png',
   tiles: 'assets/tiles.png',
   bg: 'assets/bg.png',
+  apple: 'assets/apple_regular_60x60px.png',
 };
 
 // Resolves to { name: image } with null for images that failed to load. Never rejects.

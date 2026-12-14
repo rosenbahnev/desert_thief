@@ -40,3 +40,15 @@ test('drawLevel uses the tileset when given', () => {
   assert.equal(ctx.calls.filter(c => c.name === 'drawImage').length, 20);
   assert.equal(ctx.calls.filter(c => c.name === 'fillRect').length, 0);
 });
+
+test('apples use the apple image when loaded', () => {
+  const w = createWorld(['....', '.Pa.', '####']);
+  w.projectiles.push(createProjectile({ x: 10, y: 10, vx: 100, vy: 0, owner: 'player', kind: 'apple', gravity: false }));
+  w.projectiles[0].age = 0.1;
+  const apple = { width: 60, height: 60 };
+  const ctx = createFakeCtx();
+  drawWorld(ctx, w, { apple });
+  const uses = ctx.calls.filter(c => c.name === 'drawImage' && c.args[0] === apple);
+  assert.equal(uses.length, 2);
+  assert.ok(ctx.calls.some(c => c.name === 'rotate'));
+});
