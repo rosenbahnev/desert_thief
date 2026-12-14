@@ -22,8 +22,8 @@ desert pack in `art-src/desert-pack/`.
 
 - `bg.png` (desert background): AI-generated with Leonardo (leonardo.ai) and freely shared
   online; original creator unknown.
-- `apple_regular_60x60px.png` (apple pickup and thrown apple): added by the project owner;
-  source and licence to be filled in.
+- `apple_regular_60x60px.png` (apple pickup and thrown apple): **apple sprites** by elenetari
+  (https://elenetari.itch.io/apple-sprites). Used unchanged.
 
 ## License
 - player, guard and thrower art: CC0 1.0 Universal (public domain),
@@ -32,4 +32,6 @@ desert pack in `art-src/desert-pack/`.
 - boss art: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/ - credit: "Boss: Demon Slime" by chierit.
 - background: AI-generated (Leonardo), shared freely; no licence attached.
+- apple: the author's terms: "You can freely use these assets for personal and commercial use."
+  and "Do not resell or redistribute assets individually." No named licence.
 - Game code: written for this project.
