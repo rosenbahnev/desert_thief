@@ -16,6 +16,7 @@ ART = ROOT / 'art-src'
 OUT = ROOT / 'public' / 'assets'
 
 NINJA = ART / 'cyberpunk-ninja'
+THIEF = ART / 'thief.png'
 GOBLIN = ART / 'character-goblin' / 'sheets'
 ORC = ART / 'character-orc' / 'sheets'
 # Not in git (only the built boss.png is): put the downloaded pack here.
@@ -26,6 +27,12 @@ DEMON = ART / 'boss-demon' / 'spritesheets' / 'demon_slime_FREE_v1.0_288x160_spr
 def ninja(name, frame):
     # 256x256 cells, 8 per row, pivot (128, 224)
     return NINJA / f'cyberpunk-ninja-{name}.png', (frame % 8) * 256, (frame // 8) * 256, 128, 224, False
+
+
+def thief(row, frame):
+    # 320x320 cells, one animation per row, pivot (131, 300). Rows: 0 idle (6), 1 run (8),
+    # 2 jump (4: two rising, two falling), 3 attack (8), 4 extra poses (3).
+    return THIEF, frame * 320, row * 320, 131, 300, False
 
 
 def demon(row, frame):
@@ -40,13 +47,14 @@ def side(folder, character, anim, frame):
 
 
 SHEETS = {
-    # Cyberpunk Ninja: about 198 px tall in the source, 43 px in the game.
+    # Thief: about 222 px tall in the source, 44 px in the game. The frame is roomy because
+    # the scimitar swing reaches far in front of and above the thief.
     'player.png': dict(
-        fw=56, fh=56, py=49, scale=56 / 256, columns=8,
-        frames=[(i, ninja('idle', i)) for i in range(12)]          # 0-11 idle
-        + [(16 + i, ninja('run', i)) for i in range(8)]            # 16-23 run
-        + [(24, ninja('jump', 1)), (25, ninja('jump', 3))]         # 24 jump, 25 fall / climb
-        + [(26 + i, ninja('slash', 3 + i)) for i in range(4)],     # 26-29 attack (the strike)
+        fw=72, fh=64, py=57, scale=0.2, columns=8,
+        frames=[(i, thief(0, i)) for i in range(6)]                 # 0-5 idle
+        + [(8 + i, thief(1, i)) for i in range(8)]                  # 8-15 run
+        + [(16 + i, thief(2, i)) for i in range(4)]                 # 16-17 jump, 18-19 fall
+        + [(24 + i, thief(3, 2 + i)) for i in range(4)],            # 24-27 attack (the strike)
     ),
     # Goblin: 73 px tall in the source, 40 px in the game (guard hitbox is 40 tall).
     'guard.png': dict(
@@ -109,7 +117,11 @@ for out_name, s in SHEETS.items():
         x0 = cx + px - (fw / 2) / scale
         y0 = cy + pyy - py / scale
         box = (x0, y0, x0 + fw / scale, y0 + fh / scale)
-        frame = cache[path].resize((fw, fh), Image.LANCZOS, box=box)
+        # crop first (it pads with transparency past the sheet's edges), then scale
+        ix, iy = int(box[0]) - 1, int(box[1]) - 1
+        area = cache[path].crop((ix, iy, int(box[2]) + 2, int(box[3]) + 2))
+        frame = area.resize((fw, fh), Image.LANCZOS,
+                            box=(box[0] - ix, box[1] - iy, box[2] - ix, box[3] - iy))
         if flip:
             frame = frame.transpose(Image.FLIP_LEFT_RIGHT)  # the pivot is centred, so it stays put
         frame = add_outline(frame, glow=bool(glow and glow[0]))

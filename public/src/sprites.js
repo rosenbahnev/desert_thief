@@ -4,16 +4,16 @@ import { getFrameIndex, frameRect } from './animation.js';
 // ox/oy = where the frame's top-left is drawn relative to the entity's top-left.
 export const SPRITES = {
   // Sheets are built by scripts/build-sprites.py. oy puts the feet (the pivot row of each frame) on the hitbox bottom.
-  // Cyberpunk Ninja: feet 49 px down each 56 px frame.
+  // Thief: feet 57 px down each 72x64 frame.
   player: {
-    image: 'player', fw: 56, fh: 56, columns: 8, ox: -18, oy: -9,
+    image: 'player', fw: 72, fh: 64, columns: 8, ox: -26, oy: -17,
     anims: {
-      idle: { start: 0, frames: 12, fps: 9 },
-      run: { start: 16, frames: 8, fps: 12 },
-      jump: { start: 24, frames: 1, fps: 1 },
-      fall: { start: 25, frames: 1, fps: 1 },
-      attack: { start: 26, frames: 4, fps: 14 },
-      climb: { start: 25, frames: 1, fps: 1 }, // the pack has no climb animation
+      idle: { start: 0, frames: 6, fps: 8 },
+      run: { start: 8, frames: 8, fps: 12 },
+      jump: { start: 16, frames: 2, fps: 8 },
+      fall: { start: 18, frames: 2, fps: 8 },
+      attack: { start: 24, frames: 4, fps: 14 },
+      climb: { start: 18, frames: 1, fps: 1 }, // the sheet has no climb animation
     },
   },
   // Goblin: feet 41 px down each 36x44 frame (hitbox 24x40).
