@@ -2,7 +2,8 @@
 
 The original packs go in `art-src/`; `scripts/build-sprites.py` cuts, resizes and combines
 them into the sheets in `public/assets/`. `scripts/build-tiles.py` builds `tiles.png` from the
-desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png`.
+desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png` and
+`scripts/build-coals.py` draws `coals.png`.
 
 ## Art
 - `player.png`: the thief, `art-src/thief.png`, made for this project with Claude (AI-generated).
@@ -17,8 +18,10 @@ desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png`.
   (put it in `art-src/boss-demon/` to rebuild).
 - `tiles.png`: ground and awning tiles from **2D Platformer Desert Pack** by Tio Aimar
   (ricardojlsimoes.wixsite.com/home, via opengameart.org), CC0 1.0. Cut from the pack's
-  preview sheet and scaled to 32x32. The rope and hot-coals tiles are drawn placeholders made
-  for this project, to be replaced with real art.
+  preview sheet and scaled to 32x32. The rope tile is a drawn placeholder made for this
+  project, to be replaced with real art. (The static hot-coals tile there is only a fallback.)
+- `coals.png` (animated hot coals): drawn from code by `scripts/build-coals.py`, made for this
+  project.
 
 - `bg.png` (desert city at dusk): drawn from code by `scripts/build-bg.py`, made for this
   project.
@@ -31,7 +34,7 @@ desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png`.
 - desert tiles: CC0 1.0 Universal (public domain).
 - boss art: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/ - credit: "Boss: Demon Slime" by chierit.
-- background: made for this project.
+- background and animated coals: made for this project.
 - player (thief) art: made for this project.
 - apple: the author's terms: "You can freely use these assets for personal and commercial use."
   and "Do not resell or redistribute assets individually." No named licence.

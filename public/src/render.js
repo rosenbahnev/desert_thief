@@ -1,7 +1,7 @@
 import { TILE, VIEW_W, VIEW_H } from './constants.js';
 import { drawHud } from './hud.js';
 import { drawEntity } from './sprites.js';
-import { frameRect } from './animation.js';
+import { frameRect, getFrameIndex } from './animation.js';
 
 export const TILE_COLORS = { '#': '#8b5a2b', '=': '#d9a441', 'R': '#c2b280', '^': '#ff4500' };
 
@@ -13,6 +13,10 @@ export function clearScreen(ctx) {
 // Frames in tiles.png (4 per row), built by scripts/build-tiles.py.
 export const TILE_INDEX = { '#': 0, '=': 1, 'R': 2, '^': 3 };
 export const TILE_VARIANT = { groundFill: 4, awningLeft: 5, awningRight: 6 };
+
+// Animated hot coals in coals.png, built by scripts/build-coals.py: frames side by side, each
+// one tile wide and COAL_RISE px taller than a tile (flames rise above the tile).
+export const COAL_FRAMES = 8, COAL_FPS = 10, COAL_RISE = 16;
 
 // Picks the frame for a tile from its neighbours: ground below ground has no sand top, and
 // an awning row gets rounded ends.
@@ -28,7 +32,7 @@ export function tileFrame(level, tx, ty, ch) {
   return TILE_INDEX[ch];
 }
 
-export function drawLevel(ctx, level, cam, tileset = null) {
+export function drawLevel(ctx, level, cam, tileset = null, coals = null, time = 0) {
   const tx0 = Math.max(0, Math.floor(cam.x / TILE));
   const tx1 = Math.min(level.width - 1, Math.floor((cam.x + VIEW_W - 1) / TILE));
   const ty0 = Math.max(0, Math.floor(cam.y / TILE));
@@ -39,7 +43,12 @@ export function drawLevel(ctx, level, cam, tileset = null) {
       if (ch === '.') continue;
       const px = tx * TILE - cam.x;
       const py = ty * TILE - cam.y;
-      if (tileset && TILE_INDEX[ch] !== undefined) {
+      if (ch === '^' && coals) {
+        // neighbouring tiles start at different frames so they don't flicker in step
+        const f = (getFrameIndex(COAL_FRAMES, COAL_FPS, time) + tx * 3) % COAL_FRAMES;
+        const h = TILE + COAL_RISE;
+        ctx.drawImage(coals, f * TILE, 0, TILE, h, px, py - COAL_RISE, TILE, h);
+      } else if (tileset && TILE_INDEX[ch] !== undefined) {
         const { sx, sy } = frameRect(tileFrame(level, tx, ty, ch), TILE, TILE, 4);
         ctx.drawImage(tileset, sx, sy, TILE, TILE, px, py, TILE, TILE);
       } else {
@@ -128,7 +137,7 @@ export function drawWorld(ctx, world, assets = {}) {
   const cam = world.camera;
   clearScreen(ctx);
   drawParallax(ctx, assets.bg, cam, 0.3);
-  drawLevel(ctx, world.level, cam, assets.tiles || null);
+  drawLevel(ctx, world.level, cam, assets.tiles || null, assets.coals || null, world.time);
   for (const pk of world.pickups) drawPickup(ctx, pk, cam, assets);
   for (const e of world.enemies) drawEntity(ctx, assets, e, cam, world.time);
   for (const pr of world.projectiles) drawProjectile(ctx, pr, cam, assets);

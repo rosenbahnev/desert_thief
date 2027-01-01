@@ -5,6 +5,7 @@ export const ASSET_MANIFEST = {
   thrower: 'assets/thrower.png',
   boss: 'assets/boss.png',
   tiles: 'assets/tiles.png',
+  coals: 'assets/coals.png',
   bg: 'assets/bg.png',
   apple: 'assets/apple_regular_60x60px.png',
 };
