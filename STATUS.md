@@ -85,7 +85,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 59 Tileset and parallax (rope and hot coals are placeholders)
 
 ## Phase 11: Sound
-- [ ] 60 Sound effect synth
+- [x] 60 Sound effect synth
 - [ ] 61 Game events trigger sounds
 
 ## Phase 12: Polish and ship
