@@ -92,4 +92,4 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 62 Scale canvas to window
 - [x] 63 Auto-pause on blur
 - [x] 64 Touch controls (optional)
-- [ ] 65 Ship it
+- [x] 65 Ship it
