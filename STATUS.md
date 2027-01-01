@@ -86,7 +86,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 
 ## Phase 11: Sound
 - [x] 60 Sound effect synth
-- [ ] 61 Game events trigger sounds
+- [x] 61 Game events trigger sounds
 
 ## Phase 12: Polish and ship
 - [ ] 62 Scale canvas to window

@@ -68,16 +68,20 @@ export function createWorld(levelRows) {
 export function updateWorld(world, input, dt) {
   const level = world.level;
   const p = world.player;
+  const wasOnGround = p.onGround;
+  const prevAttackId = p.attackId;
   updatePlayer(p, input, level, dt);
+  if (wasOnGround && p.vy < 0 && !p.climbing) world.events.push('jump');
+  if (p.attackId !== prevAttackId) world.events.push('swing');
   // (step 44) arena lock
   if (world.arenaLeft !== null && p.x < world.arenaLeft) {
     p.x = world.arenaLeft;
     p.vx = 0;
   }
-  if (wasPressed(input, 'throw')) throwApple(p, world.projectiles);
+  if (wasPressed(input, 'throw') && throwApple(p, world.projectiles)) world.events.push('throw');
   // (step 37) hot coals
   const coal = overlapsTile(level, p, '^');
-  if (coal) damagePlayer(p, 1, coal.tx * TILE + TILE / 2);
+  if (coal && damagePlayer(p, 1, coal.tx * TILE + TILE / 2)) world.events.push('hurt');
   // (step 34) update enemies
   for (const e of world.enemies) ENEMY_UPDATERS[e.type](e, world, dt);
   for (const pr of world.projectiles) updateProjectile(pr, level, dt);

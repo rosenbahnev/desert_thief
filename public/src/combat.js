@@ -29,8 +29,10 @@ export function damageEnemy(e, amount) {
 function hitEnemy(world, e) {
   const killed = damageEnemy(e, 1);
   if (killed) world.score += e.points;
-  // (step 43) boss win, (step 61) events
+  // (step 43) boss win
   if (killed && e.type === 'boss') world.won = true;
+  world.events.push('hit');
+  if (killed && e.type === 'boss') world.events.push('win');
   return killed;
 }
 
@@ -58,12 +60,12 @@ export function resolveCombat(world) {
   }
   // (step 36) enemies hurt the player
   for (const e of world.enemies) {
-    if (e.alive && aabbOverlap(e, p)) damagePlayer(p, 1, e.x + e.w / 2);
+    if (e.alive && aabbOverlap(e, p) && damagePlayer(p, 1, e.x + e.w / 2)) world.events.push('hurt');
   }
   for (const pr of world.projectiles) {
     if (pr.alive && pr.owner === 'enemy' && aabbOverlap(pr, p)) {
       pr.alive = false;
-      damagePlayer(p, 1, pr.x + pr.w / 2);
+      if (damagePlayer(p, 1, pr.x + pr.w / 2)) world.events.push('hurt');
     }
   }
 }

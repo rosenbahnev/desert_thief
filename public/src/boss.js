@@ -21,7 +21,8 @@ export function updateBoss(b, world, dt) {
         b.state = 'idle';
         b.timer = BOSS_IDLE_TIME;
         world.bossAwake = true;
-        // (step 44) arena lock, (step 61) 'boss' event
+        world.events.push('boss');
+        // (step 44) arena lock
         world.arenaLeft = b.x - ARENA_OFFSET;
       }
       break;

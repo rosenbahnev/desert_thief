@@ -12,17 +12,20 @@ export function collectPickups(world) {
     if (pk.type === 'apple') {
       p.apples = Math.min(MAX_APPLES, p.apples + APPLE_PICKUP);
       pk.alive = false;
+      world.events.push('pickup');
     } else if (pk.type === 'gem') {
       world.gems += 1;
       world.score += GEM_POINTS;
       pk.alive = false;
+      world.events.push('pickup');
     } else if (pk.type === 'heart') {
       p.health = Math.min(MAX_HEALTH, p.health + 1);
       pk.alive = false;
+      world.events.push('pickup');
     } else if (pk.type === 'checkpoint' && !pk.activated) {
       pk.activated = true; // checkpoints stay in the world
       world.checkpoint = { x: pk.x + pk.w / 2 - PLAYER_W / 2, y: pk.y + pk.h - PLAYER_H };
+      world.events.push('pickup');
     }
-    // (step 61) 'pickup' event
   }
 }
