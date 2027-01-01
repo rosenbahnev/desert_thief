@@ -6,6 +6,7 @@ import { loadImages, ASSET_MANIFEST } from './assets.js';
 import { createSfx } from './sfx.js';
 import { computeScale } from './screen.js';
 import { VIEW_W, VIEW_H } from './constants.js';
+import { bindTouch } from './touch.js';
 import { LEVEL1 } from './levels/level1.js';
 
 const canvas = document.getElementById('game');
@@ -21,6 +22,7 @@ resize();
 
 const input = createInput();
 attachInput(input, window);
+bindTouch(document, input);
 
 const sfx = createSfx(window.AudioContext || window.webkitAudioContext);
 window.addEventListener('keydown', () => sfx.unlock());

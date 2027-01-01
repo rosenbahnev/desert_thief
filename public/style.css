@@ -14,3 +14,11 @@ canvas {
   image-rendering: pixelated;
   display: block;
 }
+
+#touch { position: fixed; left: 0; right: 0; bottom: 8px; display: flex;
+         justify-content: space-between; padding: 0 8px; pointer-events: none; }
+#touch .pad { display: flex; gap: 8px; }
+#touch button { pointer-events: auto; touch-action: none; user-select: none;
+                min-width: 56px; height: 56px; border-radius: 12px; border: 2px solid #fff8;
+                background: #0006; color: #fff; font: bold 12px monospace; }
+@media (hover: hover) and (pointer: fine) { #touch { display: none; } }

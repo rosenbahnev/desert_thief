@@ -91,5 +91,5 @@ Start a step with `node scripts/start-step.mjs <number>`.
 ## Phase 12: Polish and ship
 - [x] 62 Scale canvas to window
 - [x] 63 Auto-pause on blur
-- [ ] 64 Touch controls (optional)
+- [x] 64 Touch controls (optional)
 - [ ] 65 Ship it
