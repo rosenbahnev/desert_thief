@@ -120,9 +120,30 @@ export function drawCentered(ctx, img, e, cam, size, spin = 0) {
 
 export const APPLE_PICKUP_SIZE = 22, APPLE_THROWN_SIZE = 14, APPLE_SPIN = 12;
 
-export function drawPickup(ctx, pk, cam, assets = {}) {
-  if (pk.type === 'apple' && assets.apple) drawCentered(ctx, assets.apple, pk, cam, APPLE_PICKUP_SIZE);
-  else drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
+// Animated pickups in pickups.png, built by scripts/build-pickups.py: one row per animation,
+// PICKUP_FRAMES frames of PICKUP_FW x PICKUP_FH. Gems and hearts are centred on their hitbox;
+// the checkpoint brazier stands with its feet CHECKPOINT_BASE px down the frame.
+export const PICKUP_ROW = { gem: 0, heart: 1, checkpoint: 2, checkpointLit: 3 };
+export const PICKUP_FRAMES = 8, PICKUP_FPS = 10, PICKUP_FW = 32, PICKUP_FH = 48, CHECKPOINT_BASE = 40;
+
+export function drawPickup(ctx, pk, cam, assets = {}, time = 0) {
+  if (pk.type === 'apple' && assets.apple) {
+    drawCentered(ctx, assets.apple, pk, cam, APPLE_PICKUP_SIZE);
+    return;
+  }
+  const isCheckpoint = pk.type === 'checkpoint';
+  const row = isCheckpoint && pk.activated ? PICKUP_ROW.checkpointLit : PICKUP_ROW[pk.type];
+  if (!assets.pickups || row === undefined) {
+    drawRect(ctx, pk, cam, PICKUP_COLORS[pk.type] || '#ffffff');
+    return;
+  }
+  // pickups side by side start at different frames so they don't move in step
+  const f = (getFrameIndex(PICKUP_FRAMES, PICKUP_FPS, time) + Math.floor(pk.x / TILE)) % PICKUP_FRAMES;
+  const dx = Math.round(pk.x + pk.w / 2 - cam.x) - PICKUP_FW / 2;
+  const dy = isCheckpoint
+    ? Math.round(pk.y + pk.h - cam.y) - CHECKPOINT_BASE
+    : Math.round(pk.y + pk.h / 2 - cam.y) - PICKUP_FH / 2;
+  ctx.drawImage(assets.pickups, f * PICKUP_FW, row * PICKUP_FH, PICKUP_FW, PICKUP_FH, dx, dy, PICKUP_FW, PICKUP_FH);
 }
 
 export function drawProjectile(ctx, pr, cam, assets = {}) {
@@ -138,7 +159,7 @@ export function drawWorld(ctx, world, assets = {}) {
   clearScreen(ctx);
   drawParallax(ctx, assets.bg, cam, 0.3);
   drawLevel(ctx, world.level, cam, assets.tiles || null, assets.coals || null, world.time);
-  for (const pk of world.pickups) drawPickup(ctx, pk, cam, assets);
+  for (const pk of world.pickups) drawPickup(ctx, pk, cam, assets, world.time);
   for (const e of world.enemies) drawEntity(ctx, assets, e, cam, world.time);
   for (const pr of world.projectiles) drawProjectile(ctx, pr, cam, assets);
   drawPlayer(ctx, world.player, cam, assets, world.time);

@@ -3,7 +3,7 @@
 The original packs go in `art-src/`; `scripts/build-sprites.py` cuts, resizes and combines
 them into the sheets in `public/assets/`. `scripts/build-tiles.py` builds `tiles.png` from the
 desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png` and
-`scripts/build-coals.py` draws `coals.png`.
+`scripts/build-coals.py` draws `coals.png` and `scripts/build-pickups.py` draws `pickups.png`.
 
 ## Art
 - `player.png`: the thief, `art-src/thief.png`, made for this project with Claude (AI-generated).
@@ -22,6 +22,8 @@ desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png` and
   project, to be replaced with real art. (The static hot-coals tile there is only a fallback.)
 - `coals.png` (animated hot coals): drawn from code by `scripts/build-coals.py`, made for this
   project.
+- `pickups.png` (animated gem, heart and checkpoint brazier): drawn from code by
+  `scripts/build-pickups.py`, made for this project.
 
 - `bg.png` (desert city at dusk): drawn from code by `scripts/build-bg.py`, made for this
   project.
@@ -34,7 +36,7 @@ desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png` and
 - desert tiles: CC0 1.0 Universal (public domain).
 - boss art: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/ - credit: "Boss: Demon Slime" by chierit.
-- background and animated coals: made for this project.
+- background, animated coals and pickups: made for this project.
 - player (thief) art: made for this project.
 - apple: the author's terms: "You can freely use these assets for personal and commercial use."
   and "Do not resell or redistribute assets individually." No named licence.
