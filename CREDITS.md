@@ -2,7 +2,7 @@
 
 The original packs go in `art-src/`; `scripts/build-sprites.py` cuts, resizes and combines
 them into the sheets in `public/assets/`. `scripts/build-tiles.py` builds `tiles.png` from the
-desert pack in `art-src/desert-pack/`.
+desert pack in `art-src/desert-pack/`. `scripts/build-bg.py` draws `bg.png`.
 
 ## Art
 - `player.png`: the thief, `art-src/thief.png`, made for this project with Claude (AI-generated).
@@ -20,8 +20,8 @@ desert pack in `art-src/desert-pack/`.
   preview sheet and scaled to 32x32. The rope and hot-coals tiles are drawn placeholders made
   for this project, to be replaced with real art.
 
-- `bg.png` (desert background): AI-generated with Leonardo (leonardo.ai) and freely shared
-  online; original creator unknown.
+- `bg.png` (desert city at dusk): drawn from code by `scripts/build-bg.py`, made for this
+  project.
 - `apple_regular_60x60px.png` (apple pickup and thrown apple): **apple sprites** by elenetari
   (https://elenetari.itch.io/apple-sprites). Used unchanged.
 
@@ -31,7 +31,7 @@ desert pack in `art-src/desert-pack/`.
 - desert tiles: CC0 1.0 Universal (public domain).
 - boss art: Creative Commons Attribution 4.0 International (CC BY 4.0),
   https://creativecommons.org/licenses/by/4.0/ - credit: "Boss: Demon Slime" by chierit.
-- background: AI-generated (Leonardo), shared freely; no licence attached.
+- background: made for this project.
 - player (thief) art: made for this project.
 - apple: the author's terms: "You can freely use these assets for personal and commercial use."
   and "Do not resell or redistribute assets individually." No named licence.
