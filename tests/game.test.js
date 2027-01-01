@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DT, frames, near } from './helpers/util.js';
-import { createGame, updateGame } from '../public/src/game.js';
+import { createGame, updateGame, onBlur } from '../public/src/game.js';
 import { loadHighScore } from '../public/src/highscore.js';
 import { createInput, keyDown, keyUp, endFrame } from '../public/src/input.js';
 
@@ -47,4 +47,13 @@ test('win scene', () => {
   g.world.won = true;
   updateGame(g, inp, DT);
   assert.equal(g.scene, 'win');
+});
+
+test('blur pauses only while playing', () => {
+  const g = { scene: 'playing' };
+  onBlur(g);
+  assert.equal(g.scene, 'paused');
+  const t = { scene: 'title' };
+  onBlur(t);
+  assert.equal(t.scene, 'title');
 });

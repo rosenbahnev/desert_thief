@@ -42,3 +42,7 @@ export function updateGame(game, input, dt) {
       break;
   }
 }
+
+export function onBlur(game) {
+  if (game.scene === 'playing') game.scene = 'paused';
+}

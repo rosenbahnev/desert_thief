@@ -1,6 +1,6 @@
 import { createInput, attachInput, endFrame, wasPressed } from './input.js';
 import { startLoop } from './loop.js';
-import { createGame, updateGame } from './game.js';
+import { createGame, updateGame, onBlur } from './game.js';
 import { renderGame } from './screens.js';
 import { loadImages, ASSET_MANIFEST } from './assets.js';
 import { createSfx } from './sfx.js';
@@ -29,6 +29,8 @@ window.addEventListener('pointerdown', () => sfx.unlock());
 let storage = null;
 try { storage = window.localStorage; } catch { storage = null; }
 const game = createGame({ levelRows: LEVEL1, storage });
+window.addEventListener('blur', () => onBlur(game));
+document.addEventListener('visibilitychange', () => { if (document.hidden) onBlur(game); });
 
 const assets = await loadImages(ASSET_MANIFEST, Image);
 
