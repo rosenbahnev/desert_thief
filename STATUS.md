@@ -89,7 +89,7 @@ Start a step with `node scripts/start-step.mjs <number>`.
 - [x] 61 Game events trigger sounds
 
 ## Phase 12: Polish and ship
-- [ ] 62 Scale canvas to window
+- [x] 62 Scale canvas to window
 - [ ] 63 Auto-pause on blur
 - [ ] 64 Touch controls (optional)
 - [ ] 65 Ship it

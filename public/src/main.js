@@ -4,10 +4,21 @@ import { createGame, updateGame } from './game.js';
 import { renderGame } from './screens.js';
 import { loadImages, ASSET_MANIFEST } from './assets.js';
 import { createSfx } from './sfx.js';
+import { computeScale } from './screen.js';
+import { VIEW_W, VIEW_H } from './constants.js';
 import { LEVEL1 } from './levels/level1.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
+
+function resize() {
+  const s = computeScale(window.innerWidth, window.innerHeight);
+  canvas.style.width = `${VIEW_W * s}px`;
+  canvas.style.height = `${VIEW_H * s}px`;
+}
+window.addEventListener('resize', resize);
+resize();
+
 const input = createInput();
 attachInput(input, window);
 
