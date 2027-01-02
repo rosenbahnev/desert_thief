@@ -31,7 +31,8 @@ window.addEventListener('pointerdown', () => sfx.unlock());
 
 let storage = null;
 try { storage = window.localStorage; } catch { storage = null; }
-const game = createGame({ levelRows: LEVEL1, storage });
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const game = createGame({ levelRows: LEVEL1, storage, prefersReducedMotion });
 installTestHook(window, window.location, game);
 window.addEventListener('blur', () => onBlur(game));
 document.addEventListener('visibilitychange', () => { if (document.hidden) onBlur(game); });

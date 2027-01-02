@@ -14,6 +14,10 @@ Ali, then defeat the Vizier in his palace.
 | Pause | Escape or P |
 | Start / confirm | Enter |
 | Mute | M |
+| Reduced shake on / off | V |
+
+Reduced shake keeps the camera still when you hit or get hit. It is remembered, and starts on if
+your system asks for reduced motion.
 
 On phones and tablets, on-screen buttons appear instead.
 

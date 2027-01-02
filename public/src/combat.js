@@ -44,7 +44,15 @@ export function resolveCombat(world) {
     if (!e.alive) continue;
     if (sword && aabbOverlap(sword, e) && e.lastHitAttackId !== p.attackId) {
       e.lastHitAttackId = p.attackId;
-      hitEnemy(world, e);
+      const blocked = e.invulnerable;
+      const killed = hitEnemy(world, e);
+      if (!blocked) {
+        world.fx.push({
+          type: 'swordHit', target: e, killed, dir: p.facing,
+          x: p.facing > 0 ? Math.max(sword.x, e.x) : Math.min(sword.x + sword.w, e.x + e.w),
+          y: sword.y + sword.h / 2,
+        });
+      }
     }
   }
   // Player apples

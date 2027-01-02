@@ -9,6 +9,7 @@ import { createThrower, updateThrower } from './thrower.js';
 import { createPickup, collectPickups } from './pickups.js';
 import { createBoss, updateBoss } from './boss.js';
 import { resolveCombat, damagePlayer } from './combat.js';
+import { LAND_MIN_SPEED } from './feel.js';
 
 const ENEMY_UPDATERS = { guard: updateGuard, thrower: updateThrower, boss: updateBoss };
 
@@ -59,6 +60,7 @@ export function createWorld(levelRows) {
     camera: createCamera(),
     checkpoint: { x: pos.x, y: pos.y },
     score: 0, gems: 0, lives: START_LIVES, time: 0, events: [],
+    fx: [], // what happened this step, for feel.js
     gameOver: false, won: false, bossAwake: false, arenaLeft: null,
   };
   for (const s of level.spawns) spawnEntity(world, s);
@@ -70,9 +72,14 @@ export function updateWorld(world, input, dt) {
   const p = world.player;
   const wasOnGround = p.onGround;
   const prevAttackId = p.attackId;
+  const fallSpeed = p.vy;
+  const healthBefore = p.health;
   updatePlayer(p, input, level, dt);
   if (wasOnGround && p.vy < 0 && !p.climbing) world.events.push('jump');
   if (p.attackId !== prevAttackId) world.events.push('swing');
+  if (!wasOnGround && p.onGround && fallSpeed >= LAND_MIN_SPEED) {
+    world.fx.push({ type: 'land', x: p.x + p.w / 2, y: p.y + p.h, speed: fallSpeed });
+  }
   // (step 44) arena lock
   if (world.arenaLeft !== null && p.x < world.arenaLeft) {
     p.x = world.arenaLeft;
@@ -87,6 +94,7 @@ export function updateWorld(world, input, dt) {
   for (const pr of world.projectiles) updateProjectile(pr, level, dt);
   // (step 35) resolveCombat
   resolveCombat(world);
+  if (p.health < healthBefore) world.fx.push({ type: 'hurt' });
   // (step 39) collectPickups
   collectPickups(world);
   world.projectiles = world.projectiles.filter((e) => e.alive);

@@ -2,6 +2,9 @@ import { TILE, VIEW_W, VIEW_H } from './constants.js';
 import { drawHud } from './hud.js';
 import { drawEntity } from './sprites.js';
 import { frameRect, getFrameIndex } from './animation.js';
+import { createFeel, shakenCamera, squashScale, recoilOffset, drawSparks, drawTint } from './feel.js';
+
+const NO_FEEL = createFeel();
 
 export const TILE_COLORS = { '#': '#8b5a2b', '=': '#d9a441', 'R': '#c2b280', '^': '#ff4500' };
 
@@ -154,14 +157,35 @@ export function drawProjectile(ctx, pr, cam, assets = {}) {
   }
 }
 
-export function drawWorld(ctx, world, assets = {}) {
-  const cam = world.camera;
+// Scales the player around its feet, so it stays on the ground.
+function drawSquashedPlayer(ctx, p, cam, assets, time, feel) {
+  const { sx, sy } = squashScale(feel);
+  if (sx === 1) {
+    drawPlayer(ctx, p, cam, assets, time);
+    return;
+  }
+  const fx = Math.round(p.x + p.w / 2 - cam.x);
+  const fy = Math.round(p.y + p.h - cam.y);
+  ctx.save();
+  ctx.translate(fx, fy);
+  ctx.scale(sx, sy);
+  ctx.translate(-fx, -fy);
+  drawPlayer(ctx, p, cam, assets, time);
+  ctx.restore();
+}
+
+export function drawWorld(ctx, world, assets = {}, feel = NO_FEEL, reducedShake = false) {
+  const cam = shakenCamera(world.camera, feel, world.level, reducedShake);
   clearScreen(ctx);
-  drawParallax(ctx, assets.bg, cam, 0.3);
+  drawParallax(ctx, assets.bg, world.camera, 0.3);
   drawLevel(ctx, world.level, cam, assets.tiles || null, assets.coals || null, world.time);
   for (const pk of world.pickups) drawPickup(ctx, pk, cam, assets, world.time);
-  for (const e of world.enemies) drawEntity(ctx, assets, e, cam, world.time);
+  for (const e of world.enemies) {
+    drawEntity(ctx, assets, e, { x: cam.x - recoilOffset(feel, e), y: cam.y }, world.time);
+  }
   for (const pr of world.projectiles) drawProjectile(ctx, pr, cam, assets);
-  drawPlayer(ctx, world.player, cam, assets, world.time);
+  drawSquashedPlayer(ctx, world.player, cam, assets, world.time, feel);
+  drawSparks(ctx, feel, cam);
+  drawTint(ctx, feel);
   drawHud(ctx, world);
 }

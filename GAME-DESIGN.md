@@ -24,6 +24,7 @@ Every decision is made here. The model must not invent alternatives.
 | Pause | Escape or P |
 | Start / confirm | Enter |
 | Mute | M |
+| Reduced shake on / off | V |
 
 ## Folder layout
 ```

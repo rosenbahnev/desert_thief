@@ -3,6 +3,7 @@ export const KEYMAP = {
   up: ['ArrowUp', 'KeyW'], down: ['ArrowDown', 'KeyS'],
   jump: ['KeyZ', 'Space'], attack: ['KeyX'], throw: ['KeyC'],
   pause: ['Escape', 'KeyP'], start: ['Enter'], mute: ['KeyM'],
+  shake: ['KeyV'],
 };
 
 const ALL_CODES = new Set(Object.values(KEYMAP).flat());

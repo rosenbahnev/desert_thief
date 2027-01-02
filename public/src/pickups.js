@@ -16,6 +16,7 @@ export function collectPickups(world) {
     } else if (pk.type === 'gem') {
       world.gems += 1;
       world.score += GEM_POINTS;
+      world.fx.push({ type: 'gem', x: pk.x + pk.w / 2, y: pk.y + pk.h / 2 });
       pk.alive = false;
       world.events.push('pickup');
     } else if (pk.type === 'heart') {
