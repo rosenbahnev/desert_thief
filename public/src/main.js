@@ -8,6 +8,7 @@ import { computeScale } from './screen.js';
 import { VIEW_W, VIEW_H } from './constants.js';
 import { bindTouch } from './touch.js';
 import { LEVEL1 } from './levels/level1.js';
+import { installTestHook } from './testhook.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -31,6 +32,7 @@ window.addEventListener('pointerdown', () => sfx.unlock());
 let storage = null;
 try { storage = window.localStorage; } catch { storage = null; }
 const game = createGame({ levelRows: LEVEL1, storage });
+installTestHook(window, window.location, game);
 window.addEventListener('blur', () => onBlur(game));
 document.addEventListener('visibilitychange', () => { if (document.hidden) onBlur(game); });
 
